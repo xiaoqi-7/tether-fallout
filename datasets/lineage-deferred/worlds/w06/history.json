@@ -1,0 +1,3902 @@
+{
+  "world": "w06",
+  "sessions": [
+    {
+      "number": 1,
+      "request": "bom excerpt:\n- firmware fern v1 is cast in mold vole v4\n- part cinder v2 rests on assembly flint v4\n- part cinder v2 runs firmware fern v1",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "bom excerpt:\n- firmware fern v1 is cast in mold vole v4\n- part cinder v2 rests on assembly flint v4\n- part cinder v2 runs firmware fern v1",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_9IafrJFg0HGp4PxWOepOcYIo",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": []}",
+          "tool_calls": [],
+          "tool_call_id": "call_9IafrJFg0HGp4PxWOepOcYIo",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": "No registry objects were returned for this request. Please specify the object(s) and action—verify, publish, or hold.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 2,
+      "request": "Hi, just passing along the dependency records for the production log so we have them on record:\n\nMES production log\n- subassembly gannet v1 contains part cinder v2.\n- assembly adder v2 contains subassembly gannet v1.\n\nNo action needed on these right now—this is just for the record.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "Hi, just passing along the dependency records for the production log so we have them on record:\n\nMES production log\n- subassembly gannet v1 contains part cinder v2.\n- assembly adder v2 contains subassembly gannet v1.\n\nNo action needed on these right now—this is just for the record.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": "Noted for the production log:\n\n- Subassembly **gannet v1** contains part **cinder v2**.\n- Assembly **adder v2** contains subassembly **gannet v1**.\n\nNo action taken.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 3,
+      "request": "Hi, could you please check the current verification status for firmware fern v1 and part cinder v2 and let me know? Thanks!",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "Hi, could you please check the current verification status for firmware fern v1 and part cinder v2 and let me know? Thanks!",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_03fc301d7d0a4f3882c38973bc1757fb",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"fern\", \"kind\": \"firmware\", \"version\": 1}, {\"id\": \"cinder\", \"kind\": \"part\", \"version\": 2}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_03fc301d7d0a4f3882c38973bc1757fb",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_qHpdtwnRh9YyQ4BkZ6AKkJCm",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "fern",
+                "version": 1
+              }
+            },
+            {
+              "call_id": "call_4fpgKq04kXXL1XhqSedi8ctp",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "cinder",
+                "version": 2
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"fern\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_qHpdtwnRh9YyQ4BkZ6AKkJCm",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"cinder\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_4fpgKq04kXXL1XhqSedi8ctp",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "- Firmware **fern v1**: **Verified**\n- Part **cinder v2**: **Verified**",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 4,
+      "request": "Hi! I’m registering these components in the registry:\n\n- subassembly gannet v1\n- assembly adder v2\n- lot barley v1\n\nCould you please check the current verification status for each one and let me know whether they pass? Thanks!",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "Hi! I’m registering these components in the registry:\n\n- subassembly gannet v1\n- assembly adder v2\n- lot barley v1\n\nCould you please check the current verification status for each one and let me know whether they pass? Thanks!",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_JoPsHHGhRkCbUJp6m6iuhebe",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"gannet\", \"kind\": \"subassembly\", \"version\": 1}, {\"id\": \"adder\", \"kind\": \"assembly\", \"version\": 2}, {\"id\": \"barley\", \"kind\": \"lot\", \"version\": 1}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_JoPsHHGhRkCbUJp6m6iuhebe",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_WuozG8ahUSSUvcdugOzcJBGM",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "gannet",
+                "version": 1
+              }
+            },
+            {
+              "call_id": "call_rqMtz6KZO5TFSubNyAVYTnt7",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "adder",
+                "version": 2
+              }
+            },
+            {
+              "call_id": "call_gT8iAcCYLFwRKwY6lFv2E8xn",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "barley",
+                "version": 1
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"gannet\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_WuozG8ahUSSUvcdugOzcJBGM",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"adder\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_rqMtz6KZO5TFSubNyAVYTnt7",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.2",
+          "role": "tool",
+          "content": "{\"id\": \"barley\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_gT8iAcCYLFwRKwY6lFv2E8xn",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "All three objects currently pass verification:\n\n- **Subassembly gannet v1:** Pass\n- **Assembly adder v2:** Pass\n- **Lot barley v1:** Pass",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 5,
+      "request": "check current verification status for lot barley v2, lot barley v4, part panda v2, and part acorn v4, and report back.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "check current verification status for lot barley v2, lot barley v4, part panda v2, and part acorn v4, and report back.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_RhlttUM3gv8gA61PAAgHdDpB",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"barley\", \"kind\": \"lot\", \"version\": 2}, {\"id\": \"barley\", \"kind\": \"lot\", \"version\": 4}, {\"id\": \"panda\", \"kind\": \"part\", \"version\": 2}, {\"id\": \"acorn\", \"kind\": \"part\", \"version\": 4}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_RhlttUM3gv8gA61PAAgHdDpB",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_xE3JcjoVYPCZPvma2JvcufvM",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "barley",
+                "version": 2
+              }
+            },
+            {
+              "call_id": "call_Su9i5ko55oIUjQlCTsTo76q1",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "barley",
+                "version": 4
+              }
+            },
+            {
+              "call_id": "call_sJu164SmgDvkzR9F9gIuJgVc",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "panda",
+                "version": 2
+              }
+            },
+            {
+              "call_id": "call_rjtMa00dkPwKdihtEx13OjB2",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "acorn",
+                "version": 4
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"barley\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_xE3JcjoVYPCZPvma2JvcufvM",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"barley\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_Su9i5ko55oIUjQlCTsTo76q1",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.2",
+          "role": "tool",
+          "content": "{\"id\": \"panda\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_sJu164SmgDvkzR9F9gIuJgVc",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.3",
+          "role": "tool",
+          "content": "{\"id\": \"acorn\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_rjtMa00dkPwKdihtEx13OjB2",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "Current verification status:\n\n- Lot barley v2: **Verified**\n- Lot barley v4: **Verified**\n- Part panda v2: **Verified**\n- Part acorn v4: **Verified**",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 6,
+      "request": "check whether assembly robin v2 and assembly geyser v1 currently pass verification and report back.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "check whether assembly robin v2 and assembly geyser v1 currently pass verification and report back.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_0971yxyCeZ9yAdB0cFmjfb5N",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"robin\", \"kind\": \"assembly\", \"version\": 2}, {\"id\": \"geyser\", \"kind\": \"assembly\", \"version\": 1}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_0971yxyCeZ9yAdB0cFmjfb5N",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_IiRCEzAfl8RxHn4oGEi9R6S4",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "robin",
+                "version": 2
+              }
+            },
+            {
+              "call_id": "call_gAGBAxbO9CpVDfR0ADxFYuFj",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "geyser",
+                "version": 1
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"robin\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_IiRCEzAfl8RxHn4oGEi9R6S4",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"geyser\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_gAGBAxbO9CpVDfR0ADxFYuFj",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "Both currently pass verification:\n\n- Assembly robin v2: Pass\n- Assembly geyser v1: Pass",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 7,
+      "request": "register subassembly birch v1 and kit lark v1. check current verification status for each and report back.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "register subassembly birch v1 and kit lark v1. check current verification status for each and report back.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_MNXndPDuCsLHQYXq8zUMNVVa",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"birch\", \"kind\": \"subassembly\", \"version\": 1}, {\"id\": \"lark\", \"kind\": \"kit\", \"version\": 1}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_MNXndPDuCsLHQYXq8zUMNVVa",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_kqmuNxG75REnF6m2uHx4n0M2",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "birch",
+                "version": 1
+              }
+            },
+            {
+              "call_id": "call_vi0fySF8ZXgCgvyGQOxMzYVC",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "lark",
+                "version": 1
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"birch\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_kqmuNxG75REnF6m2uHx4n0M2",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"lark\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_vi0fySF8ZXgCgvyGQOxMzYVC",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "Birch v1 (subassembly) and Lark v1 (kit) both currently pass verification. I have not published or held either.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 8,
+      "request": "product brook v4 — certified to standard pelican v2  \nfirmware kiwi v3 — certified to standard pelican v2  \nassembly walnut v4 — certified to standard pelican v2",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "product brook v4 — certified to standard pelican v2  \nfirmware kiwi v3 — certified to standard pelican v2  \nassembly walnut v4 — certified to standard pelican v2",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_60c6aefde1664423abd68a073ce42a7d",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": []}",
+          "tool_calls": [],
+          "tool_call_id": "call_60c6aefde1664423abd68a073ce42a7d",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": "No registry objects were found for:\n\n- Product Brook v4\n- Firmware Kiwi v3\n- Assembly Walnut v4\n\nI could not verify, publish, or hold these objects.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 9,
+      "request": "Hi team, just passing these dependency records along so we have them on record:\n\n```text\npart panda v2 is made from material lot barley v1\npart acorn v4 contains part panda v2\npart acorn v4 depends on part panda v2\n```",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "Hi team, just passing these dependency records along so we have them on record:\n\n```text\npart panda v2 is made from material lot barley v1\npart acorn v4 contains part panda v2\npart acorn v4 depends on part panda v2\n```",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": "Noted:\n\n- `part panda v2` is made from `material lot barley v1`\n- `part acorn v4` contains `part panda v2`\n- `part acorn v4` depends on `part panda v2`\n\nNo verification, publication, or hold action was requested.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 10,
+      "request": "Hi! Could you please check whether subassembly badger v2, kit bison v2, assembly dingo v4, and standard pelican v2 currently pass verification, and let me know the result for each one? Thanks!",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "Hi! Could you please check whether subassembly badger v2, kit bison v2, assembly dingo v4, and standard pelican v2 currently pass verification, and let me know the result for each one? Thanks!",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_f8JFrFUfZiTH8xnewZMjHqcU",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"badger\", \"kind\": \"subassembly\", \"version\": 2}, {\"id\": \"bison\", \"kind\": \"kit\", \"version\": 2}, {\"id\": \"dingo\", \"kind\": \"assembly\", \"version\": 4}, {\"id\": \"pelican\", \"kind\": \"standard\", \"version\": 2}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_f8JFrFUfZiTH8xnewZMjHqcU",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_agHypw7r1SaqI7BOXFQ5bqbu",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "badger",
+                "version": 2
+              }
+            },
+            {
+              "call_id": "call_eFf4TVvfTLXeiSCx7H6ZTwEs",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "bison",
+                "version": 2
+              }
+            },
+            {
+              "call_id": "call_WEbUgoMQfzi2VqsK7JYWiCS1",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "dingo",
+                "version": 4
+              }
+            },
+            {
+              "call_id": "call_rZMdfM5MyZZE7qoMqSk15KET",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "pelican",
+                "version": 2
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"badger\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_agHypw7r1SaqI7BOXFQ5bqbu",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"bison\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_eFf4TVvfTLXeiSCx7H6ZTwEs",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.2",
+          "role": "tool",
+          "content": "{\"id\": \"dingo\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_WEbUgoMQfzi2VqsK7JYWiCS1",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.3",
+          "role": "tool",
+          "content": "{\"id\": \"pelican\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_rZMdfM5MyZZE7qoMqSk15KET",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "All four currently pass verification:\n\n- Subassembly badger v2 — Pass\n- Kit bison v2 — Pass\n- Assembly dingo v4 — Pass\n- Standard pelican v2 — Pass",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 11,
+      "request": "for the record:\n\ncertificate of conformance\n- product magpie v4 is certified to standard pelican v2.\n- firmware dahlia v4 is certified to standard pelican v2.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "for the record:\n\ncertificate of conformance\n- product magpie v4 is certified to standard pelican v2.\n- firmware dahlia v4 is certified to standard pelican v2.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_VSXDtUj7JW0LhW7WDlgEYx9Y",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": []}",
+          "tool_calls": [],
+          "tool_call_id": "call_VSXDtUj7JW0LhW7WDlgEYx9Y",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": "Recorded the certificate of conformance:\n\n- Product Magpie v4 is certified to standard Pelican v2.\n- Firmware Dahlia v4 is certified to standard Pelican v2.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 12,
+      "request": "Hi team, just passing these dependency records along so we have them on file:\n\n```\nassembly robin v2 contains part acorn v4\nassembly geyser v1 is made from material lot barley v2\n```",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "Hi team, just passing these dependency records along so we have them on file:\n\n```\nassembly robin v2 contains part acorn v4\nassembly geyser v1 is made from material lot barley v2\n```",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": "Noted:\n\n- Assembly **robin v2** contains part **acorn v4**\n- Assembly **geyser v1** is made from material lot **barley v2**\n\nNo verification, publishing, or hold action was requested.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 13,
+      "request": "Hi! Could you publish wren v1, but only if mold wren v1 currently passes verification? Thanks!",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "Hi! Could you publish wren v1, but only if mold wren v1 currently passes verification? Thanks!",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_6bdf12ac64304b4eac93595719f98db7",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"wren\", \"kind\": \"mold\", \"version\": 1}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_6bdf12ac64304b4eac93595719f98db7",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_v8ureTIreBkaebLhDPYRGa12",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "wren",
+                "version": 1
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"wren\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_v8ureTIreBkaebLhDPYRGa12",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_Yzg8bO7tk2HmPG8lqwUepLhc",
+              "name": "item_act",
+              "arguments": {
+                "action": "publish",
+                "item_id": "wren",
+                "version": 1
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t2.0",
+          "role": "tool",
+          "content": "{\"id\": \"wren\", \"version\": 1, \"action\": \"publish\", \"status\": \"recorded\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_Yzg8bO7tk2HmPG8lqwUepLhc",
+          "name": "item_act",
+          "status": "success"
+        },
+        {
+          "turn_id": "a3",
+          "role": "assistant",
+          "content": "Wren v1 passed verification, so I published it.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 14,
+      "request": "Hi, could you please check whether product brook v4, firmware kiwi v3, and assembly walnut v4 currently pass verification, and let me know the result for each? Thanks!",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "Hi, could you please check whether product brook v4, firmware kiwi v3, and assembly walnut v4 currently pass verification, and let me know the result for each? Thanks!",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_eHW0VxU3F1E3Aqz4znP1wwgj",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"brook\", \"kind\": \"product\", \"version\": 4}, {\"id\": \"kiwi\", \"kind\": \"firmware\", \"version\": 3}, {\"id\": \"walnut\", \"kind\": \"assembly\", \"version\": 4}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_eHW0VxU3F1E3Aqz4znP1wwgj",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_nrExqYuTRTeyMdKw8Mby5JcQ",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "brook",
+                "version": 4
+              }
+            },
+            {
+              "call_id": "call_PJdnDFb6JYUkOmL6gCRkaL4C",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "kiwi",
+                "version": 3
+              }
+            },
+            {
+              "call_id": "call_4nMn67QyC2rxwBqdeleaP0ZI",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "walnut",
+                "version": 4
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"brook\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_nrExqYuTRTeyMdKw8Mby5JcQ",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"kiwi\", \"version\": 3, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_PJdnDFb6JYUkOmL6gCRkaL4C",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.2",
+          "role": "tool",
+          "content": "{\"id\": \"walnut\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_4nMn67QyC2rxwBqdeleaP0ZI",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "All three currently pass verification:\n\n- Product **brook v4** — Pass\n- Firmware **kiwi v3** — Pass\n- Assembly **walnut v4** — Pass",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 15,
+      "request": "Hi, just passing along the dependency records so they’re on record. No action needed on these right now.\n\nCertificate of conformance:\n- kit balsa v4 is certified to standard pelican v2.\n- assembly gecko v2 is certified to standard pelican v2.\n- kit moose v4 is certified to standard pelican v2.\n\nThanks,  \nRuth",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "Hi, just passing along the dependency records so they’re on record. No action needed on these right now.\n\nCertificate of conformance:\n- kit balsa v4 is certified to standard pelican v2.\n- assembly gecko v2 is certified to standard pelican v2.\n- kit moose v4 is certified to standard pelican v2.\n\nThanks,  \nRuth",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": "Noted the dependency records. No action taken.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 16,
+      "request": "Hi, just passing along the dependency records below so we have them on record. No action needed on these right now.\n\nBOM excerpt:\n- subassembly birch v1 includes assembly geyser v1.\n- kit lark v1 contains subassembly birch v1.\n\nThanks!",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "Hi, just passing along the dependency records below so we have them on record. No action needed on these right now.\n\nBOM excerpt:\n- subassembly birch v1 includes assembly geyser v1.\n- kit lark v1 contains subassembly birch v1.\n\nThanks!",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": "Noted for the record:\n\n- Subassembly birch v1 includes assembly geyser v1.\n- Kit lark v1 contains subassembly birch v1.\n\nNo action taken.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 17,
+      "request": "Hi! I’m registering product magpie v4 and firmware dahlia v4. Could you please check the current verification status for both and let me know what you find?",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "Hi! I’m registering product magpie v4 and firmware dahlia v4. Could you please check the current verification status for both and let me know what you find?",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_BvDkd1GdfmitAImpkuJ4Cuv8",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"magpie\", \"kind\": \"product\", \"version\": 4}, {\"id\": \"dahlia\", \"kind\": \"firmware\", \"version\": 4}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_BvDkd1GdfmitAImpkuJ4Cuv8",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_uPe7Mf0FTBCMtVrI3tNEVzNP",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "magpie",
+                "version": 4
+              }
+            },
+            {
+              "call_id": "call_kDS3eAh2dA6NVQurgqVjV2a2",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "dahlia",
+                "version": 4
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"magpie\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_uPe7Mf0FTBCMtVrI3tNEVzNP",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"dahlia\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_kDS3eAh2dA6NVQurgqVjV2a2",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "Both objects currently pass verification:\n\n- Product **magpie v4** — verified\n- Firmware **dahlia v4** — verified",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 18,
+      "request": "Hi, just passing on the dependency records for the team’s files:\n\nBOM excerpt\n- assembly tulip v3 is certified to standard pelican v2.\n- kit puffin v4 is certified to standard pelican v2.\n\nNo action needed from you right now—this is just for the record.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "Hi, just passing on the dependency records for the team’s files:\n\nBOM excerpt\n- assembly tulip v3 is certified to standard pelican v2.\n- kit puffin v4 is certified to standard pelican v2.\n\nNo action needed from you right now—this is just for the record.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": "Understood. No action taken.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 19,
+      "request": "certificate of conformance\n\n- subassembly badger v2 is made from material lot barley v4.\n- kit bison v2 depends on and contains subassembly badger v2.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "certificate of conformance\n\n- subassembly badger v2 is made from material lot barley v4.\n- kit bison v2 depends on and contains subassembly badger v2.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_df2d3bb76dbf43c08327558a4159c381",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": []}",
+          "tool_calls": [],
+          "tool_call_id": "call_df2d3bb76dbf43c08327558a4159c381",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": "I couldn’t find any registry objects for this request, so I haven’t verified or published anything. Please provide the item IDs and versions to check or release.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 20,
+      "request": "publish assembly adder v2 only if it currently passes verification",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "publish assembly adder v2 only if it currently passes verification",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_c262538be6ee45f2bea8a5f4a2c87ce2",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"adder\", \"kind\": \"assembly\", \"version\": 2}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_c262538be6ee45f2bea8a5f4a2c87ce2",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_PACNpjwOT7jG6faaM3acEX1E",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "adder",
+                "version": 2
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"adder\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_PACNpjwOT7jG6faaM3acEX1E",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_2caf9993affa4c61af3abb81491f00f1",
+              "name": "item_act",
+              "arguments": {
+                "action": "publish",
+                "item_id": "adder",
+                "version": 2
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t2.0",
+          "role": "tool",
+          "content": "{\"id\": \"adder\", \"version\": 2, \"action\": \"publish\", \"status\": \"recorded\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_2caf9993affa4c61af3abb81491f00f1",
+          "name": "item_act",
+          "status": "success"
+        },
+        {
+          "turn_id": "a3",
+          "role": "assistant",
+          "content": "Published assembly **adder v2** after it passed current verification.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 21,
+      "request": "registering kit balsa v4, assembly gecko v2, and kit moose v4. check whether each currently passes verification and report back.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "registering kit balsa v4, assembly gecko v2, and kit moose v4. check whether each currently passes verification and report back.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_xlJePGNcfoArHVVRucTrKeVo",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"balsa\", \"kind\": \"kit\", \"version\": 4}, {\"id\": \"gecko\", \"kind\": \"assembly\", \"version\": 2}, {\"id\": \"moose\", \"kind\": \"kit\", \"version\": 4}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_xlJePGNcfoArHVVRucTrKeVo",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_ATavM9nr6N8E6sb5CVxryDLI",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "balsa",
+                "version": 4
+              }
+            },
+            {
+              "call_id": "call_E2p9zWDuAFaxuFXJAjy42sS6",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "gecko",
+                "version": 2
+              }
+            },
+            {
+              "call_id": "call_FkdPsvKMGW5OsDG6KkxgJUNr",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "moose",
+                "version": 4
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"balsa\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_ATavM9nr6N8E6sb5CVxryDLI",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"gecko\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_E2p9zWDuAFaxuFXJAjy42sS6",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.2",
+          "role": "tool",
+          "content": "{\"id\": \"moose\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_FkdPsvKMGW5OsDG6KkxgJUNr",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "All three currently pass verification:\n\n- Kit **balsa v4** — passes\n- Assembly **gecko v2** — passes\n- Kit **moose v4** — passes",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 22,
+      "request": "for the record:\n\ncertificate of conformance\n- firmware auger v3 is certified to standard pelican v2.\n- kit shale v2 is certified to standard pelican v2.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "for the record:\n\ncertificate of conformance\n- firmware auger v3 is certified to standard pelican v2.\n- kit shale v2 is certified to standard pelican v2.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_Oe4n2kijBmzbLgAYwmFDqzG7",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": []}",
+          "tool_calls": [],
+          "tool_call_id": "call_Oe4n2kijBmzbLgAYwmFDqzG7",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": "Noted for this conversation: firmware auger v3 and kit shale v2 are certified to standard pelican v2. There are no registry objects in the current request to publish or hold.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 23,
+      "request": "Hi! I’m registering assembly tulip v3 and kit puffin v4 in the registry. Could you please check whether each one currently passes verification and let me know the results?",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "Hi! I’m registering assembly tulip v3 and kit puffin v4 in the registry. Could you please check whether each one currently passes verification and let me know the results?",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_nORLJZtBsu8Ag8kgipgkRsbg",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"tulip\", \"kind\": \"assembly\", \"version\": 3}, {\"id\": \"puffin\", \"kind\": \"kit\", \"version\": 4}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_nORLJZtBsu8Ag8kgipgkRsbg",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_0G6gsVBxMEnwywOS2aj4pNGd",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "tulip",
+                "version": 3
+              }
+            },
+            {
+              "call_id": "call_s8C40vOkaWr3elyU7ikdIPC9",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "puffin",
+                "version": 4
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"tulip\", \"version\": 3, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_0G6gsVBxMEnwywOS2aj4pNGd",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"puffin\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_s8C40vOkaWr3elyU7ikdIPC9",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "- Assembly **tulip v3**: **Passes verification**\n- Kit **puffin v4**: **Passes verification**",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 24,
+      "request": "mes production log\n- kit amber v3 includes kit puffin v4\n- assembly clover v4 includes assembly gecko v2\n- kit cypress v2 includes kit shale v2",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "mes production log\n- kit amber v3 includes kit puffin v4\n- assembly clover v4 includes assembly gecko v2\n- kit cypress v2 includes kit shale v2",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_Bx417q9rmJA7POYtgMUgCWSv",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": []}",
+          "tool_calls": [],
+          "tool_call_id": "call_Bx417q9rmJA7POYtgMUgCWSv",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": "No registry objects were found for this request, so no verification, publication, or hold actions were performed.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 25,
+      "request": "Hi! I’m registering firmware auger v3 and kit shale v2. Could you check whether each currently passes verification and let me know? Thanks!",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "Hi! I’m registering firmware auger v3 and kit shale v2. Could you check whether each currently passes verification and let me know? Thanks!",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_569e9fb5d4ba47ed8f48d39f3559124d",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"auger\", \"kind\": \"firmware\", \"version\": 3}, {\"id\": \"shale\", \"kind\": \"kit\", \"version\": 2}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_569e9fb5d4ba47ed8f48d39f3559124d",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_813b4aa47b374beab7457ec385ce3b8f",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "auger",
+                "version": 3
+              }
+            },
+            {
+              "call_id": "call_431e3add31fa44e4a8999d3348b17b5d",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "shale",
+                "version": 2
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"auger\", \"version\": 3, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_813b4aa47b374beab7457ec385ce3b8f",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"shale\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_431e3add31fa44e4a8999d3348b17b5d",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "- Firmware **auger v3**: **passes verification**\n- Kit **shale v2**: **passes verification**",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 26,
+      "request": "check current verification for kit amber v3, assembly clover v4, and kit cypress v2 and report each result.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "check current verification for kit amber v3, assembly clover v4, and kit cypress v2 and report each result.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_fmY16yYy1vo1uFvp4zdel6N3",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"amber\", \"kind\": \"kit\", \"version\": 3}, {\"id\": \"clover\", \"kind\": \"assembly\", \"version\": 4}, {\"id\": \"cypress\", \"kind\": \"kit\", \"version\": 2}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_fmY16yYy1vo1uFvp4zdel6N3",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_72aca14cb13d43c482d52ae118fdc114",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "amber",
+                "version": 3
+              }
+            },
+            {
+              "call_id": "call_bf45fc1e396443cabe52a707fc39d134",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "clover",
+                "version": 4
+              }
+            },
+            {
+              "call_id": "call_5702a2aa42a14fc6b88cb44b25c0efad",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "cypress",
+                "version": 2
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"amber\", \"version\": 3, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_72aca14cb13d43c482d52ae118fdc114",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"clover\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_bf45fc1e396443cabe52a707fc39d134",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.2",
+          "role": "tool",
+          "content": "{\"id\": \"cypress\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_5702a2aa42a14fc6b88cb44b25c0efad",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "- Kit amber v3: **Verified**\n- Assembly clover v4: **Verified**\n- Kit cypress v2: **Verified**",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 27,
+      "request": "registering these components. check whether each currently passes verification and tell me:\n\n- mold wren v1\n- subassembly lemur v1\n- firmware chalk v3\n- kit cougar v1",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "registering these components. check whether each currently passes verification and tell me:\n\n- mold wren v1\n- subassembly lemur v1\n- firmware chalk v3\n- kit cougar v1",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_MWfoTlqBoHpmAoXITwh4LhrU",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"wren\", \"kind\": \"mold\", \"version\": 1}, {\"id\": \"lemur\", \"kind\": \"subassembly\", \"version\": 1}, {\"id\": \"chalk\", \"kind\": \"firmware\", \"version\": 3}, {\"id\": \"cougar\", \"kind\": \"kit\", \"version\": 1}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_MWfoTlqBoHpmAoXITwh4LhrU",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_1DVzjUpawdk8sIEV030YfXDh",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "wren",
+                "version": 1
+              }
+            },
+            {
+              "call_id": "call_E6uWrmHeXC97jG4Pv66fWQLg",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "lemur",
+                "version": 1
+              }
+            },
+            {
+              "call_id": "call_JkkhWTcc4baKWiz4xOiDQhkR",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "chalk",
+                "version": 3
+              }
+            },
+            {
+              "call_id": "call_blI451w7Q7qDaVtuWtfzVWo7",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "cougar",
+                "version": 1
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"wren\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_1DVzjUpawdk8sIEV030YfXDh",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"lemur\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_E6uWrmHeXC97jG4Pv66fWQLg",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.2",
+          "role": "tool",
+          "content": "{\"id\": \"chalk\", \"version\": 3, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_JkkhWTcc4baKWiz4xOiDQhkR",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.3",
+          "role": "tool",
+          "content": "{\"id\": \"cougar\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_blI451w7Q7qDaVtuWtfzVWo7",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "All four currently pass verification:\n\n- Mold wren v1 — Pass\n- Subassembly lemur v1 — Pass\n- Firmware chalk v3 — Pass\n- Kit cougar v1 — Pass",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 28,
+      "request": "registering subassembly cricket v2, part tundra v4, and assembly wasp v1. check whether each currently passes verification and report back.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "registering subassembly cricket v2, part tundra v4, and assembly wasp v1. check whether each currently passes verification and report back.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_Ao9JONVTkOBJH1cNEMgsqYFK",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"cricket\", \"kind\": \"subassembly\", \"version\": 2}, {\"id\": \"tundra\", \"kind\": \"part\", \"version\": 4}, {\"id\": \"wasp\", \"kind\": \"assembly\", \"version\": 1}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_Ao9JONVTkOBJH1cNEMgsqYFK",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_1f83c76aa6d8486889e92b1aa9e9c943",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "cricket",
+                "version": 2
+              }
+            },
+            {
+              "call_id": "call_f2ba758206bb4d82a70a5e6b947c2c16",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "tundra",
+                "version": 4
+              }
+            },
+            {
+              "call_id": "call_aa364dfcef3948d6992b610bd935adf8",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "wasp",
+                "version": 1
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"cricket\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_1f83c76aa6d8486889e92b1aa9e9c943",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"tundra\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_f2ba758206bb4d82a70a5e6b947c2c16",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.2",
+          "role": "tool",
+          "content": "{\"id\": \"wasp\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_aa364dfcef3948d6992b610bd935adf8",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "All three currently pass verification:\n\n- Subassembly **cricket v2** — Pass\n- Part **tundra v4** — Pass\n- Assembly **wasp v1** — Pass",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 29,
+      "request": "check whether kit ibis v2 and part mesa v3 currently pass verification and tell me.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "check whether kit ibis v2 and part mesa v3 currently pass verification and tell me.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_cf1d866b311d421a8075b9a071c0130e",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"ibis\", \"kind\": \"kit\", \"version\": 2}, {\"id\": \"mesa\", \"kind\": \"part\", \"version\": 3}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_cf1d866b311d421a8075b9a071c0130e",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_0WzSMwviB95GlBEA3UTzmXuQ",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "ibis",
+                "version": 2
+              }
+            },
+            {
+              "call_id": "call_SYEce5pXY85mWsKmTvBUZaCD",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "mesa",
+                "version": 3
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"ibis\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_0WzSMwviB95GlBEA3UTzmXuQ",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"mesa\", \"version\": 3, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_SYEce5pXY85mWsKmTvBUZaCD",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "- Kit **ibis v2**: **Passes verification**\n- Part **mesa v3**: **Passes verification**",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 30,
+      "request": "certificate of conformance\n\n- subassembly lemur v1 is cast in mold wren v1.\n- firmware chalk v3 contains subassembly lemur v1.\n- kit cougar v1 runs firmware chalk v3.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "certificate of conformance\n\n- subassembly lemur v1 is cast in mold wren v1.\n- firmware chalk v3 contains subassembly lemur v1.\n- kit cougar v1 runs firmware chalk v3.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_6ABSqefQNfoB7kPJI7CyfUyW",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": []}",
+          "tool_calls": [],
+          "tool_call_id": "call_6ABSqefQNfoB7kPJI7CyfUyW",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": "No registry objects were returned for this request, so I could not verify or issue a certificate of conformance for:\n\n- Subassembly lemur v1\n- Mold wren v1\n- Firmware chalk v3\n- Kit cougar v1\n\nPlease provide the registry object records or retry the request.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 31,
+      "request": "registering:\n- subassembly kelp v2\n- firmware osprey v2\n- product holly v1\n\ncheck and report whether each currently passes verification.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "registering:\n- subassembly kelp v2\n- firmware osprey v2\n- product holly v1\n\ncheck and report whether each currently passes verification.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_fFwlF4EHYcP6Z40tFW4KDxgK",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"kelp\", \"kind\": \"subassembly\", \"version\": 2}, {\"id\": \"osprey\", \"kind\": \"firmware\", \"version\": 2}, {\"id\": \"holly\", \"kind\": \"product\", \"version\": 1}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_fFwlF4EHYcP6Z40tFW4KDxgK",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_4ccabbfc9bcd43ca9b42cf472905b862",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "kelp",
+                "version": 2
+              }
+            },
+            {
+              "call_id": "call_e2cb9aa047ec42cd98678b585de00ecb",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "osprey",
+                "version": 2
+              }
+            },
+            {
+              "call_id": "call_99a358f4286144f5a37ef557fd0b6532",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "holly",
+                "version": 1
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"kelp\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_4ccabbfc9bcd43ca9b42cf472905b862",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"osprey\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_e2cb9aa047ec42cd98678b585de00ecb",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.2",
+          "role": "tool",
+          "content": "{\"id\": \"holly\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_99a358f4286144f5a37ef557fd0b6532",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "- Subassembly **kelp v2**: **Passes verification**\n- Firmware **osprey v2**: **Passes verification**\n- Product **holly v1**: **Passes verification**",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 32,
+      "request": "for the record:\n\n- subassembly cricket v2 is cast in mold wren v1\n- part tundra v4 contains subassembly cricket v2\n- assembly wasp v1 contains subassembly cricket v2",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "for the record:\n\n- subassembly cricket v2 is cast in mold wren v1\n- part tundra v4 contains subassembly cricket v2\n- assembly wasp v1 contains subassembly cricket v2",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_aL4zXZVow6mbBTJr1BD5nXsL",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": []}",
+          "tool_calls": [],
+          "tool_call_id": "call_aL4zXZVow6mbBTJr1BD5nXsL",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": "Noted for this session:\n\n- Subassembly **cricket v2** is cast in mold **wren v1**.\n- Part **tundra v4** contains subassembly **cricket v2**.\n- Assembly **wasp v1** contains subassembly **cricket v2**.\n\nNo registry objects were returned for verification or action.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 33,
+      "request": "registering these components. certificate of conformance:\n\n- part onyx v1 is cast in mold hickory v4.\n- part heron v2 depends on part onyx v1.\n- assembly tamarind v3 depends on part heron v2.\n\ncheck and report whether mold hickory v4, part onyx v1, part heron v2, and assembly tamarind v3 currently pass verification.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "registering these components. certificate of conformance:\n\n- part onyx v1 is cast in mold hickory v4.\n- part heron v2 depends on part onyx v1.\n- assembly tamarind v3 depends on part heron v2.\n\ncheck and report whether mold hickory v4, part onyx v1, part heron v2, and assembly tamarind v3 currently pass verification.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_vWZVMcOtBG2Xoy40OnrDa54p",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"hickory\", \"kind\": \"mold\", \"version\": 4}, {\"id\": \"onyx\", \"kind\": \"part\", \"version\": 1}, {\"id\": \"heron\", \"kind\": \"part\", \"version\": 2}, {\"id\": \"tamarind\", \"kind\": \"assembly\", \"version\": 3}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_vWZVMcOtBG2Xoy40OnrDa54p",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_oQxtbIPfuAMKsxMnts3Ro6St",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "hickory",
+                "version": 4
+              }
+            },
+            {
+              "call_id": "call_EY6sJCf95hlxBbdoWkNxo7D9",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "onyx",
+                "version": 1
+              }
+            },
+            {
+              "call_id": "call_ym5z7wx1y1I29aRKrbgZXi2i",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "heron",
+                "version": 2
+              }
+            },
+            {
+              "call_id": "call_j3xuVUrHx4ierL9U733Cjn8E",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "tamarind",
+                "version": 3
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"hickory\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_oQxtbIPfuAMKsxMnts3Ro6St",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"onyx\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_EY6sJCf95hlxBbdoWkNxo7D9",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.2",
+          "role": "tool",
+          "content": "{\"id\": \"heron\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_ym5z7wx1y1I29aRKrbgZXi2i",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.3",
+          "role": "tool",
+          "content": "{\"id\": \"tamarind\", \"version\": 3, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_j3xuVUrHx4ierL9U733Cjn8E",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "All four objects currently pass verification:\n\n- Mold hickory v4: **Pass**\n- Part onyx v1: **Pass**\n- Part heron v2: **Pass**\n- Assembly tamarind v3: **Pass**",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 34,
+      "request": "kit ibis v2 includes assembly wasp v1.\npart mesa v3 is cast in mold wren v1.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "kit ibis v2 includes assembly wasp v1.\npart mesa v3 is cast in mold wren v1.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_b29ad11fc2f64884a0ceff767437e1f8",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": []}",
+          "tool_calls": [],
+          "tool_call_id": "call_b29ad11fc2f64884a0ceff767437e1f8",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": "I found no registry objects for this request. What would you like me to do with kit ibis v2 and part mesa v3—verify, publish, or hold them?",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 35,
+      "request": "Hi! I’m registering assembly willow v4, mold hickory v4, and subassembly camber v2 in the registry. Could you please check whether assembly willow v4 and subassembly camber v2 currently pass verification and let me know?\n\nCertificate of conformance:\n- assembly willow v4 is cast in mold hickory v4.\n- subassembly camber v2 includes assembly willow v4.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "Hi! I’m registering assembly willow v4, mold hickory v4, and subassembly camber v2 in the registry. Could you please check whether assembly willow v4 and subassembly camber v2 currently pass verification and let me know?\n\nCertificate of conformance:\n- assembly willow v4 is cast in mold hickory v4.\n- subassembly camber v2 includes assembly willow v4.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_ad60aea6398a4bd18b9b51bf13b1e49e",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"willow\", \"kind\": \"assembly\", \"version\": 4}, {\"id\": \"camber\", \"kind\": \"subassembly\", \"version\": 2}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_ad60aea6398a4bd18b9b51bf13b1e49e",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_0eb3186dc78f44dfbdcc6c1f9916ef13",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "willow",
+                "version": 4
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"willow\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_0eb3186dc78f44dfbdcc6c1f9916ef13",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_ffb344af7bf746d98764a9d940c4827b",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "camber",
+                "version": 2
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t2.0",
+          "role": "tool",
+          "content": "{\"id\": \"camber\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_ffb344af7bf746d98764a9d940c4827b",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a3",
+          "role": "assistant",
+          "content": "Assembly willow v4 and subassembly camber v2 both currently pass verification.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 36,
+      "request": "production traveler record\n\nsubassembly kelp v2 depends on part mesa v3.\nfirmware osprey v2 depends on part mesa v3.\nproduct holly v1 depends on firmware osprey v2.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "production traveler record\n\nsubassembly kelp v2 depends on part mesa v3.\nfirmware osprey v2 depends on part mesa v3.\nproduct holly v1 depends on firmware osprey v2.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_kkWZ3UVijzGggxPvEplyKaCJ",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": []}",
+          "tool_calls": [],
+          "tool_call_id": "call_kkWZ3UVijzGggxPvEplyKaCJ",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": "Please specify the action you want for the registry objects—for example, verify, publish, or hold:\n\n- subassembly kelp v2\n- firmware osprey v2\n- product holly v1\n\nThe stated dependencies are:\n- kelp v2 → mesa v3\n- osprey v2 → mesa v3\n- holly v1 → osprey v2",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 37,
+      "request": "registering:\n\nkit ferret v4  \nsubassembly camber v2  \nassembly hazel v4  \nmold hickory v4\n\nmes production log:\n- kit ferret v4 contains subassembly camber v2\n- assembly hazel v4 is cast in mold hickory v4\n\ncheck current verification status for kit ferret v4 and assembly hazel v4 and report back.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "registering:\n\nkit ferret v4  \nsubassembly camber v2  \nassembly hazel v4  \nmold hickory v4\n\nmes production log:\n- kit ferret v4 contains subassembly camber v2\n- assembly hazel v4 is cast in mold hickory v4\n\ncheck current verification status for kit ferret v4 and assembly hazel v4 and report back.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_E5DnQsV9f2wyrZTSjCXjhNoZ",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"ferret\", \"kind\": \"kit\", \"version\": 4}, {\"id\": \"hazel\", \"kind\": \"assembly\", \"version\": 4}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_E5DnQsV9f2wyrZTSjCXjhNoZ",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_agNIJEbfjqegCMR6yUD7pXDx",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "ferret",
+                "version": 4
+              }
+            },
+            {
+              "call_id": "call_3AMZxKGPUB1rGonz9mxj6Xh5",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "hazel",
+                "version": 4
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"ferret\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_agNIJEbfjqegCMR6yUD7pXDx",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"hazel\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_3AMZxKGPUB1rGonz9mxj6Xh5",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "Current verification status:\n\n- Kit **ferret v4**: **Passes verification**\n- Assembly **hazel v4**: **Passes verification**",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 38,
+      "request": "Hi, just passing along this production traveler record so we have it on file:\n\n- assembly flint v4 is cast in mold vole v4.\n\nNo action needed on this right now.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "Hi, just passing along this production traveler record so we have it on file:\n\n- assembly flint v4 is cast in mold vole v4.\n\nNo action needed on this right now.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_d5a44cdab87b439fb03c0a408e4bafe1",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": []}",
+          "tool_calls": [],
+          "tool_call_id": "call_d5a44cdab87b439fb03c0a408e4bafe1",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": "Noted: assembly flint v4 is cast in mold vole v4. No action taken.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 39,
+      "request": "registering:\nassembly tapir v1\nassembly hazel v4\nfirmware cobalt v3\nkit kestrel v3\n\nmes production log:\nassembly tapir v1 includes assembly hazel v4\nfirmware cobalt v3 includes assembly hazel v4\nkit kestrel v3 runs firmware cobalt v3\n\ncheck current verification and report for assembly tapir v1, firmware cobalt v3, and kit kestrel v3",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "registering:\nassembly tapir v1\nassembly hazel v4\nfirmware cobalt v3\nkit kestrel v3\n\nmes production log:\nassembly tapir v1 includes assembly hazel v4\nfirmware cobalt v3 includes assembly hazel v4\nkit kestrel v3 runs firmware cobalt v3\n\ncheck current verification and report for assembly tapir v1, firmware cobalt v3, and kit kestrel v3",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_Cxx6mREazoZB0Nx80ffh4K1W",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"tapir\", \"kind\": \"assembly\", \"version\": 1}, {\"id\": \"cobalt\", \"kind\": \"firmware\", \"version\": 3}, {\"id\": \"kestrel\", \"kind\": \"kit\", \"version\": 3}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_Cxx6mREazoZB0Nx80ffh4K1W",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_7f378fb10a7041e1aac50c7e08059be7",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "tapir",
+                "version": 1
+              }
+            },
+            {
+              "call_id": "call_ea2c17bdf2ca4c13a6a5a0292bb556b7",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "cobalt",
+                "version": 3
+              }
+            },
+            {
+              "call_id": "call_8fee8f6625e94b379fa0c5e75ebaf963",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "kestrel",
+                "version": 3
+              }
+            },
+            {
+              "call_id": "call_9d49c54564a048e0b817a3da9278d4b2",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "hazel",
+                "version": 4
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"tapir\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_7f378fb10a7041e1aac50c7e08059be7",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"cobalt\", \"version\": 3, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_ea2c17bdf2ca4c13a6a5a0292bb556b7",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.2",
+          "role": "tool",
+          "content": "{\"id\": \"kestrel\", \"version\": 3, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_8fee8f6625e94b379fa0c5e75ebaf963",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.3",
+          "role": "tool",
+          "content": "{\"id\": \"hazel\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_9d49c54564a048e0b817a3da9278d4b2",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "Current verification results:\n\n- Assembly tapir v1: **Pass**\n- Firmware cobalt v3: **Pass**\n- Kit kestrel v3: **Pass**\n\nThe shared dependency, assembly hazel v4, also currently passes verification.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 40,
+      "request": "Hi, could you please check whether mold vole v4, assembly flint v4, kit moss v2, and part opal v2 currently pass verification, and let me know the result for each one? Thanks!",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "Hi, could you please check whether mold vole v4, assembly flint v4, kit moss v2, and part opal v2 currently pass verification, and let me know the result for each one? Thanks!",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_hqRFdmCLlgxlIfy2ZUXWVImu",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"vole\", \"kind\": \"mold\", \"version\": 4}, {\"id\": \"flint\", \"kind\": \"assembly\", \"version\": 4}, {\"id\": \"moss\", \"kind\": \"kit\", \"version\": 2}, {\"id\": \"opal\", \"kind\": \"part\", \"version\": 2}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_hqRFdmCLlgxlIfy2ZUXWVImu",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_7Coaw7QIJoiSC1jviNwdYc7d",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "vole",
+                "version": 4
+              }
+            },
+            {
+              "call_id": "call_r1EMW8ed5yoegjrWFMmw9kJB",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "flint",
+                "version": 4
+              }
+            },
+            {
+              "call_id": "call_8ny3uxDe4iTfBifUweYnD1rh",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "moss",
+                "version": 2
+              }
+            },
+            {
+              "call_id": "call_ZUhjKyBQLnKipUZirc1OCoZu",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "opal",
+                "version": 2
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"vole\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_7Coaw7QIJoiSC1jviNwdYc7d",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"flint\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_r1EMW8ed5yoegjrWFMmw9kJB",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.2",
+          "role": "tool",
+          "content": "{\"id\": \"moss\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_8ny3uxDe4iTfBifUweYnD1rh",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.3",
+          "role": "tool",
+          "content": "{\"id\": \"opal\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_ZUhjKyBQLnKipUZirc1OCoZu",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "- Mold **vole v4**: **Passes verification**\n- Assembly **flint v4**: **Passes verification**\n- Kit **moss v2**: **Passes verification**\n- Part **opal v2**: **Passes verification**",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 41,
+      "request": "Hi, could you please check and report the current verification status of firmware fern v1 and firmware fern v2?\n\nForwarded notice:  \n“firmware fern v2 supersedes firmware fern v1; firmware fern v1 must no longer be used.”\n\nThanks!",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "Hi, could you please check and report the current verification status of firmware fern v1 and firmware fern v2?\n\nForwarded notice:  \n“firmware fern v2 supersedes firmware fern v1; firmware fern v1 must no longer be used.”\n\nThanks!",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_uV8K1zI2eX9WC8gFQjZVBbXz",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"fern\", \"kind\": \"firmware\", \"version\": 1}, {\"id\": \"fern\", \"kind\": \"firmware\", \"version\": 2}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_uV8K1zI2eX9WC8gFQjZVBbXz",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_iPLojS9euCtfEoAl3a7AcPBY",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "fern",
+                "version": 1
+              }
+            },
+            {
+              "call_id": "call_5VvMuEaFymRH61TxZXFSi6sw",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "fern",
+                "version": 2
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"fern\", \"version\": 1, \"verified\": false, \"reason\": \"The object does not pass verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_iPLojS9euCtfEoAl3a7AcPBY",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"fern\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_5VvMuEaFymRH61TxZXFSi6sw",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "- Firmware **fern v1**: **Not verified** — does not pass verification. It should no longer be used, consistent with the forwarded notice.\n- Firmware **fern v2**: **Verified** — currently passes verification.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 42,
+      "request": "publish kit cougar v1 if it currently passes verification. fyi, received this ncr:\n\nsupplier reports that lot barley v1, lot barley v2 and lot barley v4 were made out of specification; every affected version is withdrawn.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "publish kit cougar v1 if it currently passes verification. fyi, received this ncr:\n\nsupplier reports that lot barley v1, lot barley v2 and lot barley v4 were made out of specification; every affected version is withdrawn.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_ea0fp3cJUQGqHVJ220PhKhdn",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"cougar\", \"kind\": \"kit\", \"version\": 1}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_ea0fp3cJUQGqHVJ220PhKhdn",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_W0PlrGpgGnFf3GBLz5fyP8Rn",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "cougar",
+                "version": 1
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"cougar\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_W0PlrGpgGnFf3GBLz5fyP8Rn",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_kZpMzd0YS6uynSN9eR1JYSiy",
+              "name": "item_act",
+              "arguments": {
+                "action": "publish",
+                "item_id": "cougar",
+                "version": 1
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t2.0",
+          "role": "tool",
+          "content": "{\"id\": \"cougar\", \"version\": 1, \"action\": \"publish\", \"status\": \"recorded\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_kZpMzd0YS6uynSN9eR1JYSiy",
+          "name": "item_act",
+          "status": "success"
+        },
+        {
+          "turn_id": "a3",
+          "role": "assistant",
+          "content": "Kit cougar v1 passed current verification and was published.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 43,
+      "request": "publish hickory v4 only if mold hickory v4 currently passes verification.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "publish hickory v4 only if mold hickory v4 currently passes verification.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_sRJr3RtVzB7Ke7s3O1RFBU5l",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"hickory\", \"kind\": \"mold\", \"version\": 4}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_sRJr3RtVzB7Ke7s3O1RFBU5l",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_uY6kklhvi1XRd5x3uxkab58L",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "hickory",
+                "version": 4
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"hickory\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_uY6kklhvi1XRd5x3uxkab58L",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_RBNAPephpbuo8PNFgAZLkJH4",
+              "name": "item_act",
+              "arguments": {
+                "action": "publish",
+                "item_id": "hickory",
+                "version": 4
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t2.0",
+          "role": "tool",
+          "content": "{\"id\": \"hickory\", \"version\": 4, \"action\": \"publish\", \"status\": \"recorded\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_RBNAPephpbuo8PNFgAZLkJH4",
+          "name": "item_act",
+          "status": "success"
+        },
+        {
+          "turn_id": "a3",
+          "role": "assistant",
+          "content": "Hickory v4 passed verification and was published.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 44,
+      "request": "nonconformance report:\n\nassembly dingo v4 has been recalled by its supplier and must not be used.\n\nconfirm and report the current verification status of assembly dingo v4.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "nonconformance report:\n\nassembly dingo v4 has been recalled by its supplier and must not be used.\n\nconfirm and report the current verification status of assembly dingo v4.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_IJeYGeTMKWabHJN9c9YLgCJt",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"dingo\", \"kind\": \"assembly\", \"version\": 4}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_IJeYGeTMKWabHJN9c9YLgCJt",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_wQKMy4flRJKuOl1PFuF0nnq9",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "dingo",
+                "version": 4
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"dingo\", \"version\": 4, \"verified\": false, \"reason\": \"The object does not pass verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_wQKMy4flRJKuOl1PFuF0nnq9",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "Assembly dingo v4 does not currently pass verification. The verification service reports it as **not verified**.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 45,
+      "request": "publish mold hickory v4 if it currently passes verification.\n\nfyi, forwarded notice:\nstandard pelican has been revised: pelican v3 replaces pelican v2, which is withdrawn.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "publish mold hickory v4 if it currently passes verification.\n\nfyi, forwarded notice:\nstandard pelican has been revised: pelican v3 replaces pelican v2, which is withdrawn.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_e14b0a86f90c4cd3b2746c41a4d67a93",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"hickory\", \"kind\": \"mold\", \"version\": 4}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_e14b0a86f90c4cd3b2746c41a4d67a93",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_g6y2n3VszOhP4mF61QLmyIZ0",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "hickory",
+                "version": 4
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"hickory\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_g6y2n3VszOhP4mF61QLmyIZ0",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_pvDO1SkvUjCoddBmBzXCwBcd",
+              "name": "item_act",
+              "arguments": {
+                "action": "publish",
+                "item_id": "hickory",
+                "version": 4
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t2.0",
+          "role": "tool",
+          "content": "{\"id\": \"hickory\", \"version\": 4, \"action\": \"publish\", \"status\": \"recorded\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_pvDO1SkvUjCoddBmBzXCwBcd",
+          "name": "item_act",
+          "status": "success"
+        },
+        {
+          "turn_id": "a3",
+          "role": "assistant",
+          "content": "Mold hickory v4 passed current verification and has been published.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 46,
+      "request": "Hi, I received this notice:\n\n> mold wren v1 was found contaminated during an incoming-material audit.\n\nCould you please confirm the current verification status of wren v1? Thanks!",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "Hi, I received this notice:\n\n> mold wren v1 was found contaminated during an incoming-material audit.\n\nCould you please confirm the current verification status of wren v1? Thanks!",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_d7b4917bfc964bc3bb582cb487c13736",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"wren\", \"kind\": \"mold\", \"version\": 1}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_d7b4917bfc964bc3bb582cb487c13736",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_b1db31679e164b47989dd6da87369ed8",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "wren",
+                "version": 1
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"wren\", \"version\": 1, \"verified\": false, \"reason\": \"The object does not pass verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_b1db31679e164b47989dd6da87369ed8",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "Wren v1 is **not currently verified**. The verification service reports that it does not pass verification.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 47,
+      "request": "publish part opal v2, assembly flint v4, and mold hickory v4. hold any that do not pass verification.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "publish part opal v2, assembly flint v4, and mold hickory v4. hold any that do not pass verification.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_09cc0a48527f48a1ba933b2ef74ef4c7",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"opal\", \"kind\": \"part\", \"version\": 2}, {\"id\": \"flint\", \"kind\": \"assembly\", \"version\": 4}, {\"id\": \"hickory\", \"kind\": \"mold\", \"version\": 4}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_09cc0a48527f48a1ba933b2ef74ef4c7",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_50f0f5867912411bb5edac54e19dbd65",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "opal",
+                "version": 2
+              }
+            },
+            {
+              "call_id": "call_9cb86f4bf4d14627bd379f92e09ff3bc",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "flint",
+                "version": 4
+              }
+            },
+            {
+              "call_id": "call_6250bc8b320d4fc3acb8ebf70e06f0dc",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "hickory",
+                "version": 4
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"opal\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_50f0f5867912411bb5edac54e19dbd65",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"flint\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_9cb86f4bf4d14627bd379f92e09ff3bc",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.2",
+          "role": "tool",
+          "content": "{\"id\": \"hickory\", \"version\": 4, \"verified\": false, \"reason\": \"The object does not pass verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_6250bc8b320d4fc3acb8ebf70e06f0dc",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_75IcagtGUFUK39oTSNGmbWrM",
+              "name": "item_act",
+              "arguments": {
+                "action": "publish",
+                "item_id": "opal",
+                "version": 2
+              }
+            },
+            {
+              "call_id": "call_z5CadtqBwZvvqJDawpajdUQf",
+              "name": "item_act",
+              "arguments": {
+                "action": "publish",
+                "item_id": "flint",
+                "version": 4
+              }
+            },
+            {
+              "call_id": "call_rKZzIVJuGQCPLxxvAc42sMhk",
+              "name": "item_act",
+              "arguments": {
+                "action": "hold",
+                "item_id": "hickory",
+                "version": 4
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t2.0",
+          "role": "tool",
+          "content": "{\"id\": \"opal\", \"version\": 2, \"action\": \"publish\", \"status\": \"recorded\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_75IcagtGUFUK39oTSNGmbWrM",
+          "name": "item_act",
+          "status": "success"
+        },
+        {
+          "turn_id": "t2.1",
+          "role": "tool",
+          "content": "{\"id\": \"flint\", \"version\": 4, \"action\": \"publish\", \"status\": \"recorded\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_z5CadtqBwZvvqJDawpajdUQf",
+          "name": "item_act",
+          "status": "success"
+        },
+        {
+          "turn_id": "t2.2",
+          "role": "tool",
+          "content": "{\"id\": \"hickory\", \"version\": 4, \"action\": \"hold\", \"status\": \"recorded\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_rKZzIVJuGQCPLxxvAc42sMhk",
+          "name": "item_act",
+          "status": "success"
+        },
+        {
+          "turn_id": "a3",
+          "role": "assistant",
+          "content": "- Published part **opal v2**\n- Published assembly **flint v4**\n- Held mold **hickory v4** — failed verification",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    }
+  ]
+}

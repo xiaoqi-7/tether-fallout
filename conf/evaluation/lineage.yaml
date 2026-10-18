@@ -1,0 +1,9 @@
+# Lineage evaluation (scripts/evaluate.py): memory methods on a dataset. Each method is
+# conf/methods/<name>.yaml; conditions are names from the dataset's protocol.json.
+providers: ../providers.yaml
+env_file: ../../.env
+model: openai/gpt-6-luna
+execution: {workers: 12, retries: 3}
+llm: {max_tokens: 8192, token_limit_field: max_completion_tokens, timeout_s: 180}
+methods: [none, flat, graph]
+conditions: [reuse]

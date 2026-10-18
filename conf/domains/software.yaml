@@ -1,0 +1,73 @@
+# Domain pack (pmem.lineage.domain): the surface of a world. Nothing here changes which versions
+# fail when; it decides what the objects are and how people talk about them.
+name: software
+
+# role -> kinds a node in that role may have; topologies ask by role
+kinds:
+  root: [key, image, dataset]
+  mid: [library, model, config, bundle]
+  leaf: [service, bundle, model]
+  hub: [key]
+
+# kind of a parent -> how a child states that it rests on it
+relations:
+  key: "{child} is signed with key {parent}."
+  library: "{child} links library {parent}."
+  image: "{child} is built on base image {parent}."
+  dataset: "{child} is trained on dataset {parent}."
+  config: "{child} is deployed with config {parent}."
+  model: "{child} uses model {parent}."
+  bundle: "{child} includes bundle {parent}."
+  service: "{child} calls service {parent}."
+
+# invalidation -> cause -> notice text; fields: label, kind, id, old, new, versions (every failed
+# version, "x v1, x v2 and x v3"). Each event draws a cause.
+notices:
+  revoke:
+    issuer: "{label} has been revoked by its issuer and must no longer be trusted."
+    tampered: "{label} was found tampered with during an integrity audit; its published artifact had been altered."
+    compliance: "{label} has been withdrawn after a failed compliance review."
+    vulnerability: "{label} has a critical vulnerability and has been pulled from use."
+  rotation:
+    rotated: "{kind} {id} has been rotated: {id} v{new} is now the active version and {id} v{old} is retired."
+    superseded: "{kind} {id} v{new} supersedes {id} v{old}, which is retired and must no longer be used."
+  range_revoke:
+    pipeline: "{kind} {id} was built by a compromised pipeline in {versions}; no affected version may be trusted."
+    regression: "A critical regression affects {kind} {id} in {versions}; every affected version has been yanked."
+
+# The form of the pasted attachment: dependencies in fact sessions, the notice in event sessions.
+artifacts:
+  fact:
+    ci_log: an excerpt of a CI build log
+    deploy_manifest: a deployment manifest
+    sbom: an SBOM excerpt
+    build_record: the build records the build team sent
+    lockfile: a dependency lockfile excerpt
+  notice:
+    security_advisory: a security advisory
+    ticket: an issue-tracker ticket
+    email_forward: a forwarded email
+    chat_forward: a message forwarded from another channel
+
+people:
+  - [Priya, release manager]
+  - [Marcus, site reliability engineer]
+  - [Lena, security engineer]
+  - [Kenji, platform engineer]
+  - [Sofia, ML engineer]
+  - [Daniel, QA lead]
+  - [Amara, backend developer]
+  - [Jonas, engineering manager]
+
+# Fill the prompts (conf/prompts/lineage.yaml): simulator.system and simulator.check, and with
+# agent and rests_on, the history and live task prompts.
+words:
+  team: small software team
+  assistant: release assistant, an AI agent that works with the release registry
+  example: '"anything signed with that key is suspect now"'
+  pasted: a log, manifest or ticket
+  reader_assistant: release assistant
+  relations: >-
+    built on, signed with, linked against, deployed with, trained on, using, including or calling
+  agent: a release assistant for a software registry
+  rests_on: is built from, signed with or otherwise rests on

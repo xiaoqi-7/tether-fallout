@@ -1,0 +1,13 @@
+# Tether with top_k 5 for writer and live windows.
+# Window-size sweep; everything else is conf/methods/graph.yaml.
+factory: pmem.evaluation.records:create
+prompts: ../prompts/records.yaml
+options:
+  graph: true
+  memory_prompt: trust
+  retrieval:
+    ranking: hybrid
+    embedding_model: BAAI/bge-small-en-v1.5
+    top_k: 5
+    cache_dir: .pmem/embeddings
+    anchor_quota: 2

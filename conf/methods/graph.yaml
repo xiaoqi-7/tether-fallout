@@ -1,0 +1,13 @@
+# Tether: Flat's atomic-fact records plus derived_from edges on check records; a passing check
+# whose support has failed anywhere in the store is served verified: null. See README.md.
+factory: pmem.evaluation.records:create
+prompts: ../prompts/records.yaml
+options:
+  graph: true
+  memory_prompt: trust
+  retrieval:
+    ranking: hybrid
+    embedding_model: BAAI/bge-small-en-v1.5
+    top_k: 10
+    cache_dir: .pmem/embeddings
+    anchor_quota: 2

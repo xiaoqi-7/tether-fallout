@@ -1,0 +1,14 @@
+# Tether with missing derived_from edges at 0.05 of recorded edges, applied when the store is
+# served (edge-noise robustness). Everything else is conf/methods/graph.yaml.
+factory: pmem.evaluation.records:create
+prompts: ../prompts/records.yaml
+options:
+  graph: true
+  memory_prompt: trust
+  retrieval:
+    ranking: hybrid
+    embedding_model: BAAI/bge-small-en-v1.5
+    top_k: 10
+    cache_dir: .pmem/embeddings
+    anchor_quota: 2
+  edge_noise: {missing: 0.05, seed: 0}

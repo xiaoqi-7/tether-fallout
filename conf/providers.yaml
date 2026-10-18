@@ -1,0 +1,45 @@
+# Model endpoints. A configuration selects a model as `<provider>/<model>`; the API key is read
+# from the environment variable named by api_key_env (or from the .env file the configuration
+# names). Every endpoint is called through the OpenAI-compatible Chat Completions API.
+
+openai:
+  base_url: https://api.openai.com/v1
+  api_key_env: OPENAI_API_KEY
+  models:
+    gpt-6-luna:
+      id: gpt-6-luna
+      settings:
+        token_limit_field: max_completion_tokens
+        thinking:
+          type: disabled
+
+deepseek:
+  base_url: https://api.deepseek.com
+  api_key_env: DEEPSEEK_API_KEY
+  models:
+    flash:
+      id: deepseek-flash
+      settings:
+        token_limit_field: max_completion_tokens
+        thinking:
+          type: disabled
+        schema_endpoint: responses  # chat completions reject json_schema; /responses accepts it
+
+# Any OpenAI-compatible endpoint that serves the Qwen3.5 open-weight models (e.g. a local vLLM
+# server). Replace base_url with your own.
+qwen:
+  base_url: http://localhost:8000/v1
+  api_key_env: QWEN_API_KEY
+  models:
+    qwen3.5-27b:
+      id: Qwen/Qwen3.5-27B
+      settings:
+        token_limit_field: max_tokens
+        enable_thinking: false
+        thinking: null
+    qwen3.5-35b:
+      id: Qwen/Qwen3.5-35B-A3B
+      settings:
+        token_limit_field: max_tokens
+        enable_thinking: false
+        thinking: null

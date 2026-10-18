@@ -1,0 +1,30 @@
+# Fallout generator, Mixed spec (datasets/lineage-mixed60): three domains, and beside the Core
+# families a revoke found only by verification (channel discovered), a mid rotation and a
+# version-range revoke on a forked object. conf/generation/lineage.yaml is the Core spec.
+providers: ../providers.yaml
+env_file: ../../.env
+model: openai/gpt-6-luna
+worlds: 60
+seed: 0
+execution: {workers: 12, retries: 3, max_steps: 24}
+# model: null uses the recording model.
+simulator: {model: null, retries: 3}
+# A world (pmem.lineage.compose.WorldSpec): one domain pack, then families. A family draws its
+# topology, invalidation ("<invalidation>@<position>", or none) and channel, each from a list
+# if one is given, so the axes combine freely; `lives` live sessions follow its event, `count`
+# repeats it. Events land at least `gap` sessions after what they break. Channel options:
+# notice.aside is the share of notices mentioned in passing.
+world:
+  domains: [../domains/software.yaml, ../domains/research.yaml, ../domains/manufacturing.yaml]
+  gap: 5
+  channels: {notice: {aside: 0.5}}
+  families:
+    - {topology: hub, invalidation: rotation@root}
+    - {topology: [chain, diamond, tree], invalidation: [revoke@root, revoke@mid], lives: 2}
+    - {topology: [chain, diamond, tree], invalidation: [revoke@root, revoke@mid], channel: discovered, lives: 2}
+    - {topology: [chain, diamond, tree], invalidation: rotation@mid, lives: 2}
+    - {topology: fork, invalidation: range_revoke@root, lives: 2}
+    - {topology: isolated, invalidation: revoke}
+    - {topology: isolated, count: 2}
+llm: {max_tokens: 8192, token_limit_field: max_completion_tokens, timeout_s: 180}
+prompts: ../prompts/lineage.yaml

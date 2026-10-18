@@ -1,0 +1,12 @@
+# Flat (Tether without edges): atomic-fact records, served as stored. See README.md.
+factory: pmem.evaluation.records:create
+prompts: ../prompts/records.yaml
+options:
+  graph: false
+  memory_prompt: trust
+  retrieval:
+    ranking: hybrid
+    embedding_model: BAAI/bge-small-en-v1.5
+    top_k: 10
+    cache_dir: .pmem/embeddings
+    anchor_quota: 2

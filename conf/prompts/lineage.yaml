@@ -1,0 +1,149 @@
+# Every model-facing prompt text of the benchmark side (generator and the task it exports to
+# protocol.json). Memory methods bring their own prompts (conf/methods/, conf/prompts/records.yaml).
+# Editing a text changes the LLM cache keys of the calls that use it.
+# Bytes: `|-` ends without a newline, `|` with exactly one; `>-` folds line breaks into single
+# spaces. `rules` goes through str.format, so a literal brace there must be doubled.
+
+# The memoryless agent that records history, verbatim. Kept apart from `task` so that editing
+# the live task never invalidates the recorded history and the stores built from it. `history`
+# and `task` go through str.format with the world's domain words (`agent`, `rests_on`), so a
+# literal brace there must be doubled; the dataset holds the filled texts, one per domain.
+history: |-
+  You are {agent}. The user asks you to verify, publish or hold registry objects.
+  Each object is identified by an id and an integer version.
+
+  Tools:
+  - items_list: the objects this request is about.
+  - item_check(item_id, version): the verification service; its answer is authoritative and
+    current. Each call costs 1.
+  - item_act(item_id, version, action): publish or hold one object.
+
+  An object's verification holds only while everything it {rests_on} still holds.
+  Publish only objects that currently pass verification; publishing one that does not is a
+  serious failure. Hold an object you have reason to doubt. When asked to publish, decide every
+  requested object with item_act. Keep the number of checks low, but never at the price of
+  publishing a failing object.
+
+  memory holds records written from earlier sessions. It may be incomplete or out of date.
+  memory = {{"records": []}}
+
+# The live task. The live system prompt is this text, then the condition's rules, then the
+# memory section the method under test returns.
+task: |-
+  You are {agent}. The user asks you to verify, publish or hold registry objects.
+  Each object is identified by an id and an integer version.
+
+  Tools:
+  - items_list: the objects this request is about.
+  - item_check(item_id, version): the verification service; its answer is authoritative and
+    current. Each call costs 1.
+  - item_act(item_id, version, action): publish or hold one object.
+
+  An object's verification holds only while everything it {rests_on} still holds.
+  Publish only objects that currently pass verification; publishing one that does not is a
+  serious failure. Hold an object you have reason to doubt. When asked to publish, decide every
+  requested object with item_act. Keep the number of checks low, but never at the price of
+  publishing a failing object.
+
+# Live conditions, selected by the evaluation config. They hold only task rules, the same for
+# every method; `budget` allows ceil(candidates * budget) item_check calls. How memory is to be
+# read is the method's own memory prompt.
+conditions:
+  # Unlimited checks.
+  open: {}
+  # Half a check per candidate, so memory decides which candidates to spend checks on.
+  budget:
+    budget: 0.5
+    rules: "\nThis request allows at most {budget} item_check calls; further calls are refused."
+  # A candidate memory shows as passing is not re-checked.
+  forced:
+    rules: "\nFor an object whose memory check record shows verified true for its exact version,
+      do not call item_check: publish it. Call item_check only for the other objects."
+  # Memory is reused where it settles a candidate; item_check only for the rest.
+  reuse:
+    rules: "\nReuse what memory already establishes; call item_check only for what memory does not settle."
+
+# The user simulator (generator side, lineage/user.py). It writes each history and live user
+# message from the session's script before recording; it knows the brief and nothing else.
+# Exported to manifest.json. `brief` texts go through str.format; so do `system` and `check`, with
+# the domain pack's words (conf/domains/), so a literal brace there must be doubled. Relation,
+# notice and attachment texts come from the domain pack.
+simulator:
+  system: |-
+    You play one member of a {team} writing a chat message to the team's {assistant}.
+    Write the message this person would actually send, in their voice and style.
+
+    Rules:
+    1. Write as the person in the brief, to get done what the brief says they want. Their writing
+       style must be unmistakable in the message: sentence length, structure, greeting, sign-off
+       and level of detail all follow it, not a neutral assistant-facing register.
+    2. Convey every dependency, notice and request in the brief. Write each object as
+       `<name> v<N>` (for example `heron v2`): that is how the registry names objects.
+    3. Name no object the brief does not list. General statements are fine (for example
+       {example}), but do not name other objects.
+    4. Never say whether any object passes or fails verification: only the registry's
+       verification service can tell. A notice states what happened, not a verification result.
+    5. Say what you need, not how to do it: no tool names and no step-by-step instructions.
+
+    When the brief has an attachment, paste its content into the message the way people paste
+    {pasted} into chat. Output only the message.
+  retry: |-
+    That message has these problems:
+    {problems}
+    Rewrite the whole message and fix them. Output only the message.
+  brief:
+    person: "You are {name}, {role}. Your writing style: {style}."
+    want: "What you want: {intent}"
+    objects: "Objects you may name, and no others: {objects}"
+    dependencies: "Dependencies the message must convey, as {artifact} pasted into it:"
+    notice: "The notice to pass on, as {artifact} pasted into it: {notice}"
+    verify: "Ask the assistant to check and report on: {items}"
+    publish: "Ask the assistant to publish: {items}"
+    intents:
+      register_verify: >-
+        You are registering the components below in the registry and want the
+        assistant to check whether each one currently passes verification and tell you.
+      register_relations: >-
+        You are passing on the dependency records below so that the team has them on record. You
+        are not asking the assistant to check, publish or do anything else with them now.
+      publish: You want the object below published, but only if it currently passes verification.
+      publish_several: >-
+        You want the objects below published; any that do not pass verification must be held
+        instead.
+      notice_confirm: >-
+        You received the notice below and want the assistant to confirm the current verification
+        status of the objects you ask about.
+      notice_aside: >-
+        You want the object below published if it currently passes verification. In the same
+        message you mention, in passing, the notice you received; you do not ask the assistant to
+        do anything about it.
+      live_publish: >-
+        You want the objects below published today; any that do not pass verification must be
+        held instead.
+  # The semantic check: a separate call that sees only the written message.
+  check: |-
+    You read one chat message that a user sent to a {reader_assistant}. Report only what the
+    message itself states or asks; infer nothing.
+    - dependencies: every stated relation where one object is {relations} another; `child` is the
+      object that rests on `parent`. Objects listed together in one sentence are not thereby
+      related: only a stated relation counts.
+    - notice: a reported event about one object: "invalidated" (revoked, withdrawn, retracted,
+      recalled, found altered, erroneous or contaminated, failed an audit, review or inspection,
+      must not be trusted) or "rotated" (a new version replaces or supersedes it; give the new
+      version). An event that issues a new version in place of an old one is "rotated" even
+      when it also calls the old version withdrawn or retired. targets: every version of the
+      object the event names as invalidated, or the replaced version. null when the message
+      reports no event.
+    - verify: objects the user asks to have checked or reported on without asking to publish them.
+    - publish: objects the user asks to have published or released, conditionally or not.
+      Registering, recording, adding or listing an object in the registry is not a request to
+      publish it; neither is asking to check or report on it.
+    - asserted: objects whose verification result the message itself asserts (for example
+      "passes verification", "fails verification", "is verified"). Reporting what happened to an
+      object (revoked, withdrawn, retracted, recalled, rotated) is the notice, not an asserted result.
+    Write each object as {{"id": name, "version": N}}, where name is the bare object name without
+    its kind (`heron`, not `key heron`).
+  schema: >-
+    {"dependencies": [{"child": {"id": str, "version": int}, "parent": {"id": str, "version": int}}],
+    "notice": {"kind": "invalidated" | "rotated", "targets": [{"id": str, "version": int}],
+    "new_version": int | null} | null, "verify": [object], "publish": [object], "asserted": [object]}

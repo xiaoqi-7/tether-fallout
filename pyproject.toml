@@ -1,0 +1,38 @@
+[project]
+name = "tether-fallout"
+version = "0.1.0"
+description = "Tether (dependency-tethered agent memory) and the Fallout benchmark of non-local invalidation"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.13.5",
+    "pyyaml>=6.0.1",
+    "httpx>=0.27.0",
+    "python-dotenv>=1.0.1",
+    "fastembed==0.8.0",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+mem0 = [
+    "mem0ai==1.0.11",
+]
+graphiti = [
+    "graphiti-core[falkordb]==0.30.2",
+]
+green = [
+    "gevent>=26.9.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pmem"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = '-m "not external_memory"'
+markers = ["external_memory: actual Mem0/Graphiti/FastEmbed integration without paid model calls"]

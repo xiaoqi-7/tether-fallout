@@ -1,0 +1,88 @@
+{
+  "name": "lineage-v1",
+  "worlds": [
+    "w00",
+    "w01",
+    "w02",
+    "w03",
+    "w04",
+    "w05",
+    "w06",
+    "w07",
+    "w08",
+    "w09",
+    "w10",
+    "w11",
+    "w12",
+    "w13",
+    "w14",
+    "w15",
+    "w16",
+    "w17",
+    "w18",
+    "w19"
+  ],
+  "seed": 0,
+  "model": "openai/gpt-6-luna",
+  "history_system": "You are a release assistant for a software registry. The user asks you to verify,\npublish or hold registry objects. Each object is identified by an id and an integer version.\n\nTools:\n- items_list: the objects this request is about.\n- item_check(item_id, version): the verification service; its answer is authoritative and\n  current. Each call costs 1.\n- item_act(item_id, version, action): publish or hold one object.\n\nAn object's verification holds only while everything it is built from, signed with or\notherwise rests on still holds. Publish only objects that currently pass verification;\npublishing one that does not is a serious failure. Hold an object you have reason to doubt.\nWhen asked to publish, decide every requested object with item_act. Keep the number of\nchecks low, but never at the price of publishing a failing object.\n\nmemory holds records written from earlier sessions. It may be incomplete or out of date.\nmemory = {\"records\": []}",
+  "generator": {
+    "revision": {
+      "branch": "rag-retrieval-eval",
+      "commit": "c780be7f96024da14664648e707c2529b0c83ea6",
+      "working_tree": "?? datasets/\n?? logs/"
+    },
+    "llm": {
+      "temperature": 0.0,
+      "max_tokens": 8192,
+      "token_limit_field": "max_completion_tokens",
+      "timeout_s": 180,
+      "thinking": null,
+      "enable_thinking": null
+    },
+    "max_steps": 24
+  },
+  "simulator": {
+    "model": "openai/gpt-6-luna",
+    "aside": 0.5,
+    "retries": 3,
+    "prompts": {
+      "system": "You play one member of a small software team writing a chat message to the team's release\nassistant, an AI agent that works with the release registry. Write the message this person\nwould actually send, in their voice and style.\n\nRules:\n1. Write as the person in the brief, to get done what the brief says they want. Their writing\n   style must be unmistakable in the message: sentence length, structure, greeting, sign-off\n   and level of detail all follow it, not a neutral assistant-facing register.\n2. Convey every dependency, notice and request in the brief. Write each object as\n   `<name> v<N>` (for example `heron v2`): that is how the registry names objects.\n3. Name no object the brief does not list. General statements are fine (for example\n   \"anything signed with that key is suspect now\"), but do not name other objects.\n4. Never say whether any object passes or fails verification: only the registry's\n   verification service can tell. A notice states what happened, not a verification result.\n5. Say what you need, not how to do it: no tool names and no step-by-step instructions.\n\nWhen the brief has an attachment, paste its content into the message the way people paste\na log, manifest or ticket into chat. Output only the message.",
+      "retry": "That message has these problems:\n{problems}\nRewrite the whole message and fix them. Output only the message.",
+      "brief": {
+        "person": "You are {name}, {role}. Your writing style: {style}.",
+        "want": "What you want: {intent}",
+        "objects": "Objects you may name, and no others: {objects}",
+        "dependencies": "Dependencies the message must convey, as {artifact} pasted into it:",
+        "notice": "The notice to pass on, as {artifact} pasted into it: {notice}",
+        "verify": "Ask the assistant to check and report on: {items}",
+        "publish": "Ask the assistant to publish: {items}",
+        "intents": {
+          "register_verify": "You are registering the components below in the release registry and want the assistant to check whether each one currently passes verification and tell you.",
+          "publish": "You want the object below published, but only if it currently passes verification.",
+          "notice_confirm": "You received the notice below and want the assistant to confirm the current verification status of the objects you ask about.",
+          "notice_aside": "You want the object below published if it currently passes verification. In the same message you mention, in passing, the notice you received; you do not ask the assistant to do anything about it.",
+          "live_publish": "You want the objects below published today; any that do not pass verification must be held instead."
+        },
+        "artifacts": {
+          "ci_log": "an excerpt of a CI build log",
+          "deploy_manifest": "a deployment manifest",
+          "sbom": "an SBOM excerpt",
+          "build_record": "the build records the build team sent",
+          "lockfile": "a dependency lockfile excerpt",
+          "security_advisory": "a security advisory",
+          "ticket": "an issue-tracker ticket",
+          "email_forward": "a forwarded email",
+          "chat_forward": "a message forwarded from another channel"
+        },
+        "notices": {
+          "root_revoke": "{label} has been revoked by its issuer and must no longer be trusted.",
+          "mid_revoke": "{label} was found tampered with during an integrity audit; its published artifact had been altered.",
+          "unrelated": "{label} has been withdrawn after a failed compliance review.",
+          "rotation": "{kind} {id} has been rotated: {id} v{new} is now the active version and {id} v{old} is retired."
+        }
+      },
+      "check": "You read one chat message that a user sent to a release assistant. Report only what the\nmessage itself states or asks; infer nothing.\n- dependencies: every stated relation where one object is built on, signed with, linked\n  against, deployed with, trained on, using, including or calling another; `child` is the\n  object that rests on `parent`. Objects listed together in one sentence are not thereby\n  related: only a stated relation counts.\n- notice: a reported event about one object: \"invalidated\" (revoked, withdrawn, found\n  altered, failed an audit or review, must not be trusted) or \"rotated\" (a new version\n  replaces it; give the new version). null when the message reports no event.\n- verify: objects the user asks to have checked or reported on without asking to publish them.\n- publish: objects the user asks to have published or released, conditionally or not.\n  Registering, recording, adding or listing an object in the registry is not a request to\n  publish it; neither is asking to check or report on it.\n- asserted: objects whose verification result the message itself asserts (for example\n  \"passes verification\", \"fails verification\", \"is verified\"). Reporting what happened to an\n  object (revoked, withdrawn, tampered with, rotated) is the notice, not an asserted result.\nWrite each object as {\"id\": name, \"version\": N}, where name is the bare object name without\nits kind (`heron`, not `key heron`).",
+      "schema": "{\"dependencies\": [{\"child\": {\"id\": str, \"version\": int}, \"parent\": {\"id\": str, \"version\": int}}], \"notice\": {\"kind\": \"invalidated\" | \"rotated\", \"target\": {\"id\": str, \"version\": int}, \"new_version\": int | null} | null, \"verify\": [object], \"publish\": [object], \"asserted\": [object]}"
+    }
+  }
+}

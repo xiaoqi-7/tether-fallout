@@ -1,0 +1,73 @@
+# Domain pack (pmem.lineage.domain): the surface of a world. Nothing here changes which versions
+# fail when; it decides what the objects are and how people talk about them.
+name: manufacturing
+
+# role -> kinds a node in that role may have; topologies ask by role
+kinds:
+  root: [lot, mold, standard]
+  mid: [part, subassembly, firmware, assembly]
+  leaf: [product, kit, assembly]
+  hub: [standard]
+
+# kind of a parent -> how a child states that it rests on it
+relations:
+  lot: "{child} is made from material lot {parent}."
+  mold: "{child} is cast in mold {parent}."
+  standard: "{child} is certified to standard {parent}."
+  part: "{child} contains part {parent}."
+  subassembly: "{child} contains subassembly {parent}."
+  firmware: "{child} runs firmware {parent}."
+  assembly: "{child} includes assembly {parent}."
+  product: "{child} is packaged with product {parent}."
+  kit: "{child} includes kit {parent}."
+
+# invalidation -> cause -> notice text; fields: label, kind, id, old, new, versions. Each event
+# draws a cause.
+notices:
+  revoke:
+    recalled: "{label} has been recalled by its supplier and must not be used."
+    inspection: "{label} failed a quality inspection: defects were found in sampled units."
+    contaminated: "{label} was found contaminated during an incoming-material audit."
+  rotation:
+    revised: "{kind} {id} has been revised: {id} v{new} replaces {id} v{old}, which is withdrawn."
+    superseded: "{kind} {id} v{new} supersedes {id} v{old}; {id} v{old} must no longer be used."
+  range_revoke:
+    defect: "A defect affects {kind} {id} in {versions}; no affected version may be used."
+    supplier: "The supplier reports that {kind} {id} in {versions} was made out of specification; every affected version is withdrawn."
+
+# The form of the pasted attachment: dependencies in fact sessions, the notice in event sessions.
+artifacts:
+  fact:
+    bom: a bill-of-materials excerpt
+    traveler: a production traveler record
+    conformance: a certificate of conformance
+    mes_log: an MES production log
+    batch_record: a batch record
+  notice:
+    recall_notice: a supplier recall notice
+    ncr: a nonconformance report
+    email_forward: a forwarded email
+    chat_forward: a message forwarded from another channel
+
+people:
+  - [Hana, quality engineer]
+  - [Diego, production supervisor]
+  - [Ruth, supply-chain planner]
+  - [Viktor, manufacturing engineer]
+  - [Ama, test technician]
+  - [Lukas, plant manager]
+  - [Nadia, compliance officer]
+  - [Sam, procurement lead]
+
+# Fill the prompts (conf/prompts/lineage.yaml): simulator.system and simulator.check, and with
+# agent and rests_on, the history and live task prompts.
+words:
+  team: manufacturing team
+  assistant: release assistant, an AI agent that works with the plant's lot registry
+  example: '"anything made from that lot is suspect now"'
+  pasted: a BOM, record or notice
+  reader_assistant: release assistant
+  relations: >-
+    made from, cast in, certified to, containing, running, including or packaged with
+  agent: a release assistant for a manufacturing plant's lot registry
+  rests_on: is made from, contains or otherwise rests on

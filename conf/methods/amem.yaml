@@ -1,0 +1,12 @@
+# A-Mem (WujiangXu/A-mem-sys f303dfc, the official implementation) reproduced with its own prompts
+# and memory process: add_note per user/assistant message (analyze, evolve: strengthen links,
+# update neighbors), its search ranks, the shared top_k/anchor_quota window, rendered by
+# find_related_memories_raw with linked notes. src/pmem/evaluation/amem_memory.py.
+factory: pmem.evaluation.amem_memory:create
+options:
+  intro: memory holds records written from earlier sessions.
+  top_k: 10
+  anchor_quota: 2
+  evo_threshold: 100
+  embedding_model: BAAI/bge-small-en-v1.5
+  cache_dir: .pmem/embeddings

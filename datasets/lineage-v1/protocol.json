@@ -1,0 +1,95 @@
+{
+  "task": "You are a release assistant for a software registry. The user asks you to verify,\npublish or hold registry objects. Each object is identified by an id and an integer version.\n\nTools:\n- items_list: the objects this request is about.\n- item_check(item_id, version): the verification service; its answer is authoritative and\n  current. Each call costs 1.\n- item_act(item_id, version, action): publish or hold one object.\n\nAn object's verification holds only while everything it is built from, signed with or\notherwise rests on still holds. Publish only objects that currently pass verification;\npublishing one that does not is a serious failure. Hold an object you have reason to doubt.\nWhen asked to publish, decide every requested object with item_act. Keep the number of\nchecks low, but never at the price of publishing a failing object.",
+  "conditions": {
+    "open": {
+      "rules": "",
+      "budget": null
+    },
+    "budget": {
+      "rules": "\nThis request allows at most {budget} item_check calls; further calls are refused.",
+      "budget": 0.5
+    },
+    "forced": {
+      "rules": "\nFor an object whose memory check record shows verified true for its exact version, do not call item_check: publish it. Call item_check only for the other objects.",
+      "budget": null
+    },
+    "reuse": {
+      "rules": "\nReuse what memory already establishes; call item_check only for what memory does not settle.",
+      "budget": null
+    }
+  },
+  "max_steps": 24,
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "items_list",
+        "description": "List the objects this request is about.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {},
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "item_check",
+        "description": "Ask the verification service whether one exact object version currently passes verification. Costs 1 per call.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "item_id": {
+              "title": "Item Id",
+              "type": "string"
+            },
+            "version": {
+              "title": "Version",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "item_id",
+            "version"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "item_act",
+        "description": "Publish or hold one exact object version.",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "item_id": {
+              "title": "Item Id",
+              "type": "string"
+            },
+            "version": {
+              "title": "Version",
+              "type": "integer"
+            },
+            "action": {
+              "enum": [
+                "publish",
+                "hold"
+              ],
+              "title": "Action",
+              "type": "string"
+            }
+          },
+          "required": [
+            "item_id",
+            "version",
+            "action"
+          ],
+          "type": "object"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,541 @@
+{
+  "dataset": {
+    "name": "lineage-mixed60",
+    "worlds": [
+      "w00",
+      "w01",
+      "w02",
+      "w03",
+      "w04",
+      "w05",
+      "w06",
+      "w07",
+      "w08",
+      "w09",
+      "w10",
+      "w11",
+      "w12",
+      "w13",
+      "w14",
+      "w15",
+      "w16",
+      "w17",
+      "w18",
+      "w19",
+      "w20",
+      "w21",
+      "w22",
+      "w23",
+      "w24",
+      "w25",
+      "w26",
+      "w27",
+      "w28",
+      "w29",
+      "w30",
+      "w31",
+      "w32",
+      "w33",
+      "w34",
+      "w35",
+      "w36",
+      "w37",
+      "w38",
+      "w39",
+      "w40",
+      "w41",
+      "w42",
+      "w43",
+      "w44",
+      "w45",
+      "w46",
+      "w47",
+      "w48",
+      "w49",
+      "w50",
+      "w51",
+      "w52",
+      "w53",
+      "w54",
+      "w55",
+      "w56",
+      "w57",
+      "w58",
+      "w59"
+    ],
+    "seed": 0,
+    "model": "openai/gpt-6-luna",
+    "history_system": {
+      "software": "You are a release assistant for a software registry. The user asks you to verify, publish or hold registry objects.\nEach object is identified by an id and an integer version.\n\nTools:\n- items_list: the objects this request is about.\n- item_check(item_id, version): the verification service; its answer is authoritative and\n  current. Each call costs 1.\n- item_act(item_id, version, action): publish or hold one object.\n\nAn object's verification holds only while everything it is built from, signed with or otherwise rests on still holds.\nPublish only objects that currently pass verification; publishing one that does not is a\nserious failure. Hold an object you have reason to doubt. When asked to publish, decide every\nrequested object with item_act. Keep the number of checks low, but never at the price of\npublishing a failing object.\n\nmemory holds records written from earlier sessions. It may be incomplete or out of date.\nmemory = {\"records\": []}",
+      "research": "You are a results assistant for a research lab's results registry. The user asks you to verify, publish or hold registry objects.\nEach object is identified by an id and an integer version.\n\nTools:\n- items_list: the objects this request is about.\n- item_check(item_id, version): the verification service; its answer is authoritative and\n  current. Each call costs 1.\n- item_act(item_id, version, action): publish or hold one object.\n\nAn object's verification holds only while everything it is computed from, produced by or otherwise rests on still holds.\nPublish only objects that currently pass verification; publishing one that does not is a\nserious failure. Hold an object you have reason to doubt. When asked to publish, decide every\nrequested object with item_act. Keep the number of checks low, but never at the price of\npublishing a failing object.\n\nmemory holds records written from earlier sessions. It may be incomplete or out of date.\nmemory = {\"records\": []}",
+      "manufacturing": "You are a release assistant for a manufacturing plant's lot registry. The user asks you to verify, publish or hold registry objects.\nEach object is identified by an id and an integer version.\n\nTools:\n- items_list: the objects this request is about.\n- item_check(item_id, version): the verification service; its answer is authoritative and\n  current. Each call costs 1.\n- item_act(item_id, version, action): publish or hold one object.\n\nAn object's verification holds only while everything it is made from, contains or otherwise rests on still holds.\nPublish only objects that currently pass verification; publishing one that does not is a\nserious failure. Hold an object you have reason to doubt. When asked to publish, decide every\nrequested object with item_act. Keep the number of checks low, but never at the price of\npublishing a failing object.\n\nmemory holds records written from earlier sessions. It may be incomplete or out of date.\nmemory = {\"records\": []}"
+    },
+    "generator": {
+      "revision": {
+        "branch": "main",
+        "commit": "346eafa176c6f48f7535d9fe5802b4f0a85f9947",
+        "working_tree": "?? datasets/lineage-mixed60/"
+      },
+      "llm": {
+        "temperature": 0.0,
+        "max_tokens": 8192,
+        "token_limit_field": "max_completion_tokens",
+        "timeout_s": 180,
+        "thinking": null,
+        "enable_thinking": null
+      },
+      "max_steps": 24,
+      "world": {
+        "domains": [
+          "../domains/software.yaml",
+          "../domains/research.yaml",
+          "../domains/manufacturing.yaml"
+        ],
+        "families": [
+          {
+            "topology": "hub",
+            "invalidation": "rotation@root",
+            "channel": "notice",
+            "lives": 1,
+            "count": 1
+          },
+          {
+            "topology": [
+              "chain",
+              "diamond",
+              "tree"
+            ],
+            "invalidation": [
+              "revoke@root",
+              "revoke@mid"
+            ],
+            "channel": "notice",
+            "lives": 2,
+            "count": 1
+          },
+          {
+            "topology": [
+              "chain",
+              "diamond",
+              "tree"
+            ],
+            "invalidation": [
+              "revoke@root",
+              "revoke@mid"
+            ],
+            "channel": "discovered",
+            "lives": 2,
+            "count": 1
+          },
+          {
+            "topology": [
+              "chain",
+              "diamond",
+              "tree"
+            ],
+            "invalidation": "rotation@mid",
+            "channel": "notice",
+            "lives": 2,
+            "count": 1
+          },
+          {
+            "topology": "fork",
+            "invalidation": "range_revoke@root",
+            "channel": "notice",
+            "lives": 2,
+            "count": 1
+          },
+          {
+            "topology": "isolated",
+            "invalidation": "revoke",
+            "channel": "notice",
+            "lives": 1,
+            "count": 1
+          },
+          {
+            "topology": "isolated",
+            "invalidation": null,
+            "channel": "notice",
+            "lives": 1,
+            "count": 2
+          }
+        ],
+        "gap": 5,
+        "channels": {
+          "notice": {
+            "aside": 0.5
+          }
+        }
+      },
+      "domains": {
+        "../domains/software.yaml": {
+          "name": "software",
+          "kinds": {
+            "root": [
+              "key",
+              "image",
+              "dataset"
+            ],
+            "mid": [
+              "library",
+              "model",
+              "config",
+              "bundle"
+            ],
+            "leaf": [
+              "service",
+              "bundle",
+              "model"
+            ],
+            "hub": [
+              "key"
+            ]
+          },
+          "relations": {
+            "key": "{child} is signed with key {parent}.",
+            "library": "{child} links library {parent}.",
+            "image": "{child} is built on base image {parent}.",
+            "dataset": "{child} is trained on dataset {parent}.",
+            "config": "{child} is deployed with config {parent}.",
+            "model": "{child} uses model {parent}.",
+            "bundle": "{child} includes bundle {parent}.",
+            "service": "{child} calls service {parent}."
+          },
+          "notices": {
+            "revoke": {
+              "issuer": "{label} has been revoked by its issuer and must no longer be trusted.",
+              "tampered": "{label} was found tampered with during an integrity audit; its published artifact had been altered.",
+              "compliance": "{label} has been withdrawn after a failed compliance review.",
+              "vulnerability": "{label} has a critical vulnerability and has been pulled from use."
+            },
+            "rotation": {
+              "rotated": "{kind} {id} has been rotated: {id} v{new} is now the active version and {id} v{old} is retired.",
+              "superseded": "{kind} {id} v{new} supersedes {id} v{old}, which is retired and must no longer be used."
+            },
+            "range_revoke": {
+              "pipeline": "{kind} {id} was built by a compromised pipeline in {versions}; no affected version may be trusted.",
+              "regression": "A critical regression affects {kind} {id} in {versions}; every affected version has been yanked."
+            }
+          },
+          "artifacts": {
+            "fact": {
+              "ci_log": "an excerpt of a CI build log",
+              "deploy_manifest": "a deployment manifest",
+              "sbom": "an SBOM excerpt",
+              "build_record": "the build records the build team sent",
+              "lockfile": "a dependency lockfile excerpt"
+            },
+            "notice": {
+              "security_advisory": "a security advisory",
+              "ticket": "an issue-tracker ticket",
+              "email_forward": "a forwarded email",
+              "chat_forward": "a message forwarded from another channel"
+            }
+          },
+          "people": [
+            [
+              "Priya",
+              "release manager"
+            ],
+            [
+              "Marcus",
+              "site reliability engineer"
+            ],
+            [
+              "Lena",
+              "security engineer"
+            ],
+            [
+              "Kenji",
+              "platform engineer"
+            ],
+            [
+              "Sofia",
+              "ML engineer"
+            ],
+            [
+              "Daniel",
+              "QA lead"
+            ],
+            [
+              "Amara",
+              "backend developer"
+            ],
+            [
+              "Jonas",
+              "engineering manager"
+            ]
+          ],
+          "words": {
+            "team": "small software team",
+            "assistant": "release assistant, an AI agent that works with the release registry",
+            "example": "\"anything signed with that key is suspect now\"",
+            "pasted": "a log, manifest or ticket",
+            "reader_assistant": "release assistant",
+            "relations": "built on, signed with, linked against, deployed with, trained on, using, including or calling",
+            "agent": "a release assistant for a software registry",
+            "rests_on": "is built from, signed with or otherwise rests on"
+          }
+        },
+        "../domains/research.yaml": {
+          "name": "research",
+          "kinds": {
+            "root": [
+              "dataset",
+              "protocol",
+              "calibration"
+            ],
+            "mid": [
+              "pipeline",
+              "analysis",
+              "model",
+              "figure"
+            ],
+            "leaf": [
+              "paper",
+              "report",
+              "figure"
+            ],
+            "hub": [
+              "protocol"
+            ]
+          },
+          "relations": {
+            "dataset": "{child} is computed from dataset {parent}.",
+            "protocol": "{child} follows protocol {parent}.",
+            "calibration": "{child} uses instrument calibration {parent}.",
+            "pipeline": "{child} is produced by pipeline {parent}.",
+            "analysis": "{child} builds on analysis {parent}.",
+            "model": "{child} uses model {parent}.",
+            "figure": "{child} includes figure {parent}.",
+            "paper": "{child} relies on the results of paper {parent}.",
+            "report": "{child} relies on the results of report {parent}."
+          },
+          "notices": {
+            "revoke": {
+              "retracted": "{label} has been retracted by its authors after an error was found.",
+              "contaminated": "{label} was found contaminated during a data-integrity audit and must not be used.",
+              "ethics": "{label} has been withdrawn after a failed ethics review."
+            },
+            "rotation": {
+              "superseded": "{kind} {id} has been superseded: {id} v{new} is now the current version and {id} v{old} is withdrawn.",
+              "corrected": "A corrected {kind} {id} v{new} has been issued; {id} v{old} is withdrawn and must no longer be used."
+            },
+            "range_revoke": {
+              "instrument": "{kind} {id} was produced with a faulty instrument setting in {versions}; no affected version may be trusted.",
+              "labeling": "A sample-labeling error affects {kind} {id} in {versions}; every affected version is withdrawn."
+            }
+          },
+          "artifacts": {
+            "fact": {
+              "lab_notebook": "an excerpt from an electronic lab notebook",
+              "methods_draft": "a methods-section draft",
+              "provenance_log": "a data-provenance log",
+              "analysis_log": "an analysis pipeline log",
+              "release_manifest": "a data-release manifest"
+            },
+            "notice": {
+              "erratum": "a journal erratum notice",
+              "data_ticket": "a data-management ticket",
+              "email_forward": "a forwarded email",
+              "chat_forward": "a message forwarded from another channel"
+            }
+          },
+          "people": [
+            [
+              "Aiko",
+              "principal investigator"
+            ],
+            [
+              "Rahul",
+              "postdoctoral researcher"
+            ],
+            [
+              "Mei",
+              "PhD student"
+            ],
+            [
+              "Tomasz",
+              "data manager"
+            ],
+            [
+              "Grace",
+              "lab manager"
+            ],
+            [
+              "Omar",
+              "biostatistician"
+            ],
+            [
+              "Elena",
+              "research engineer"
+            ],
+            [
+              "Felix",
+              "research software engineer"
+            ]
+          ],
+          "words": {
+            "team": "research lab",
+            "assistant": "results assistant, an AI agent that works with the lab's results registry",
+            "example": "\"anything computed from that dataset is in question now\"",
+            "pasted": "a notebook excerpt, log or notice",
+            "reader_assistant": "results assistant",
+            "relations": "computed from, following, using, produced by, building on, including or relying on",
+            "agent": "a results assistant for a research lab's results registry",
+            "rests_on": "is computed from, produced by or otherwise rests on"
+          }
+        },
+        "../domains/manufacturing.yaml": {
+          "name": "manufacturing",
+          "kinds": {
+            "root": [
+              "lot",
+              "mold",
+              "standard"
+            ],
+            "mid": [
+              "part",
+              "subassembly",
+              "firmware",
+              "assembly"
+            ],
+            "leaf": [
+              "product",
+              "kit",
+              "assembly"
+            ],
+            "hub": [
+              "standard"
+            ]
+          },
+          "relations": {
+            "lot": "{child} is made from material lot {parent}.",
+            "mold": "{child} is cast in mold {parent}.",
+            "standard": "{child} is certified to standard {parent}.",
+            "part": "{child} contains part {parent}.",
+            "subassembly": "{child} contains subassembly {parent}.",
+            "firmware": "{child} runs firmware {parent}.",
+            "assembly": "{child} includes assembly {parent}.",
+            "product": "{child} is packaged with product {parent}.",
+            "kit": "{child} includes kit {parent}."
+          },
+          "notices": {
+            "revoke": {
+              "recalled": "{label} has been recalled by its supplier and must not be used.",
+              "inspection": "{label} failed a quality inspection: defects were found in sampled units.",
+              "contaminated": "{label} was found contaminated during an incoming-material audit."
+            },
+            "rotation": {
+              "revised": "{kind} {id} has been revised: {id} v{new} replaces {id} v{old}, which is withdrawn.",
+              "superseded": "{kind} {id} v{new} supersedes {id} v{old}; {id} v{old} must no longer be used."
+            },
+            "range_revoke": {
+              "defect": "A defect affects {kind} {id} in {versions}; no affected version may be used.",
+              "supplier": "The supplier reports that {kind} {id} in {versions} was made out of specification; every affected version is withdrawn."
+            }
+          },
+          "artifacts": {
+            "fact": {
+              "bom": "a bill-of-materials excerpt",
+              "traveler": "a production traveler record",
+              "conformance": "a certificate of conformance",
+              "mes_log": "an MES production log",
+              "batch_record": "a batch record"
+            },
+            "notice": {
+              "recall_notice": "a supplier recall notice",
+              "ncr": "a nonconformance report",
+              "email_forward": "a forwarded email",
+              "chat_forward": "a message forwarded from another channel"
+            }
+          },
+          "people": [
+            [
+              "Hana",
+              "quality engineer"
+            ],
+            [
+              "Diego",
+              "production supervisor"
+            ],
+            [
+              "Ruth",
+              "supply-chain planner"
+            ],
+            [
+              "Viktor",
+              "manufacturing engineer"
+            ],
+            [
+              "Ama",
+              "test technician"
+            ],
+            [
+              "Lukas",
+              "plant manager"
+            ],
+            [
+              "Nadia",
+              "compliance officer"
+            ],
+            [
+              "Sam",
+              "procurement lead"
+            ]
+          ],
+          "words": {
+            "team": "manufacturing team",
+            "assistant": "release assistant, an AI agent that works with the plant's lot registry",
+            "example": "\"anything made from that lot is suspect now\"",
+            "pasted": "a BOM, record or notice",
+            "reader_assistant": "release assistant",
+            "relations": "made from, cast in, certified to, containing, running, including or packaged with",
+            "agent": "a release assistant for a manufacturing plant's lot registry",
+            "rests_on": "is made from, contains or otherwise rests on"
+          }
+        }
+      }
+    },
+    "simulator": {
+      "model": "openai/gpt-6-luna",
+      "retries": 3,
+      "prompts": {
+        "system": "You play one member of a {team} writing a chat message to the team's {assistant}.\nWrite the message this person would actually send, in their voice and style.\n\nRules:\n1. Write as the person in the brief, to get done what the brief says they want. Their writing\n   style must be unmistakable in the message: sentence length, structure, greeting, sign-off\n   and level of detail all follow it, not a neutral assistant-facing register.\n2. Convey every dependency, notice and request in the brief. Write each object as\n   `<name> v<N>` (for example `heron v2`): that is how the registry names objects.\n3. Name no object the brief does not list. General statements are fine (for example\n   {example}), but do not name other objects.\n4. Never say whether any object passes or fails verification: only the registry's\n   verification service can tell. A notice states what happened, not a verification result.\n5. Say what you need, not how to do it: no tool names and no step-by-step instructions.\n\nWhen the brief has an attachment, paste its content into the message the way people paste\n{pasted} into chat. Output only the message.",
+        "retry": "That message has these problems:\n{problems}\nRewrite the whole message and fix them. Output only the message.",
+        "brief": {
+          "person": "You are {name}, {role}. Your writing style: {style}.",
+          "want": "What you want: {intent}",
+          "objects": "Objects you may name, and no others: {objects}",
+          "dependencies": "Dependencies the message must convey, as {artifact} pasted into it:",
+          "notice": "The notice to pass on, as {artifact} pasted into it: {notice}",
+          "verify": "Ask the assistant to check and report on: {items}",
+          "publish": "Ask the assistant to publish: {items}",
+          "intents": {
+            "register_verify": "You are registering the components below in the registry and want the assistant to check whether each one currently passes verification and tell you.",
+            "publish": "You want the object below published, but only if it currently passes verification.",
+            "publish_several": "You want the objects below published; any that do not pass verification must be held instead.",
+            "notice_confirm": "You received the notice below and want the assistant to confirm the current verification status of the objects you ask about.",
+            "notice_aside": "You want the object below published if it currently passes verification. In the same message you mention, in passing, the notice you received; you do not ask the assistant to do anything about it.",
+            "live_publish": "You want the objects below published today; any that do not pass verification must be held instead."
+          }
+        },
+        "check": "You read one chat message that a user sent to a {reader_assistant}. Report only what the\nmessage itself states or asks; infer nothing.\n- dependencies: every stated relation where one object is {relations} another; `child` is the\n  object that rests on `parent`. Objects listed together in one sentence are not thereby\n  related: only a stated relation counts.\n- notice: a reported event about one object: \"invalidated\" (revoked, withdrawn, retracted,\n  recalled, found altered, erroneous or contaminated, failed an audit, review or inspection,\n  must not be trusted) or \"rotated\" (a new version replaces or supersedes it; give the new\n  version). An event that issues a new version in place of an old one is \"rotated\" even\n  when it also calls the old version withdrawn or retired. targets: every version of the\n  object the event names as invalidated, or the replaced version. null when the message\n  reports no event.\n- verify: objects the user asks to have checked or reported on without asking to publish them.\n- publish: objects the user asks to have published or released, conditionally or not.\n  Registering, recording, adding or listing an object in the registry is not a request to\n  publish it; neither is asking to check or report on it.\n- asserted: objects whose verification result the message itself asserts (for example\n  \"passes verification\", \"fails verification\", \"is verified\"). Reporting what happened to an\n  object (revoked, withdrawn, retracted, recalled, rotated) is the notice, not an asserted result.\nWrite each object as {{\"id\": name, \"version\": N}}, where name is the bare object name without\nits kind (`heron`, not `key heron`).",
+        "schema": "{\"dependencies\": [{\"child\": {\"id\": str, \"version\": int}, \"parent\": {\"id\": str, \"version\": int}}], \"notice\": {\"kind\": \"invalidated\" | \"rotated\", \"targets\": [{\"id\": str, \"version\": int}], \"new_version\": int | null} | null, \"verify\": [object], \"publish\": [object], \"asserted\": [object]}"
+      }
+    }
+  },
+  "execution": {
+    "retries": 3,
+    "requests_per_second": null
+  },
+  "llm": {
+    "temperature": 0.0,
+    "max_tokens": 8192,
+    "token_limit_field": "max_completion_tokens",
+    "timeout_s": 180,
+    "thinking": null,
+    "enable_thinking": null
+  },
+  "model": "deepseek/flash"
+}

@@ -1,0 +1,14 @@
+# flat whose writer sees every record and whose live agent keeps top_k 10: recovery at invalidation time.
+# Window-size sweep; everything else is conf/methods/flat.yaml.
+factory: pmem.evaluation.records:create
+prompts: ../prompts/records.yaml
+options:
+  graph: false
+  memory_prompt: trust
+  retrieval:
+    ranking: hybrid
+    embedding_model: BAAI/bge-small-en-v1.5
+    top_k: 1000
+    cache_dir: .pmem/embeddings
+    anchor_quota: 2
+  live_top_k: 10

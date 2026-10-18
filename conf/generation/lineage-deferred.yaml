@@ -1,0 +1,27 @@
+# Fallout generator, Split spec (datasets/lineage-deferred), relation timing: the families of
+# lineage-mixed.yaml, each of whose relations reach history either in the session that verifies
+# the versions (same, as in lineage-mixed) or in a session of their own, placed relation_lag fact
+# groups before or after that verification in the session order. Truth, lives
+# and scoring are unchanged; only when a dependency is stated moves.
+providers: ../providers.yaml
+env_file: ../../.env
+model: openai/gpt-6-luna
+worlds: 20
+seed: 0
+execution: {workers: 12, retries: 3, max_steps: 24}
+simulator: {model: null, retries: 3}
+world:
+  domains: [../domains/software.yaml, ../domains/research.yaml, ../domains/manufacturing.yaml]
+  gap: 5
+  relation_lag: 2
+  channels: {notice: {aside: 0.5}}
+  families:
+    - {topology: hub, invalidation: rotation@root, relations: [same, before, after]}
+    - {topology: [chain, diamond, tree], invalidation: [revoke@root, revoke@mid], lives: 2, relations: [same, before, after]}
+    - {topology: [chain, diamond, tree], invalidation: [revoke@root, revoke@mid], channel: discovered, lives: 2, relations: [same, before, after]}
+    - {topology: [chain, diamond, tree], invalidation: rotation@mid, lives: 2, relations: [same, before, after]}
+    - {topology: fork, invalidation: range_revoke@root, lives: 2, relations: [same, before, after]}
+    - {topology: isolated, invalidation: revoke}
+    - {topology: isolated, count: 2}
+llm: {max_tokens: 8192, token_limit_field: max_completion_tokens, timeout_s: 180}
+prompts: ../prompts/lineage.yaml

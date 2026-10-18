@@ -1,0 +1,73 @@
+# Domain pack (pmem.lineage.domain): the surface of a world. Nothing here changes which versions
+# fail when; it decides what the objects are and how people talk about them.
+name: research
+
+# role -> kinds a node in that role may have; topologies ask by role
+kinds:
+  root: [dataset, protocol, calibration]
+  mid: [pipeline, analysis, model, figure]
+  leaf: [paper, report, figure]
+  hub: [protocol]
+
+# kind of a parent -> how a child states that it rests on it
+relations:
+  dataset: "{child} is computed from dataset {parent}."
+  protocol: "{child} follows protocol {parent}."
+  calibration: "{child} uses instrument calibration {parent}."
+  pipeline: "{child} is produced by pipeline {parent}."
+  analysis: "{child} builds on analysis {parent}."
+  model: "{child} uses model {parent}."
+  figure: "{child} includes figure {parent}."
+  paper: "{child} relies on the results of paper {parent}."
+  report: "{child} relies on the results of report {parent}."
+
+# invalidation -> cause -> notice text; fields: label, kind, id, old, new, versions. Each event
+# draws a cause.
+notices:
+  revoke:
+    retracted: "{label} has been retracted by its authors after an error was found."
+    contaminated: "{label} was found contaminated during a data-integrity audit and must not be used."
+    ethics: "{label} has been withdrawn after a failed ethics review."
+  rotation:
+    superseded: "{kind} {id} has been superseded: {id} v{new} is now the current version and {id} v{old} is withdrawn."
+    corrected: "A corrected {kind} {id} v{new} has been issued; {id} v{old} is withdrawn and must no longer be used."
+  range_revoke:
+    instrument: "{kind} {id} was produced with a faulty instrument setting in {versions}; no affected version may be trusted."
+    labeling: "A sample-labeling error affects {kind} {id} in {versions}; every affected version is withdrawn."
+
+# The form of the pasted attachment: dependencies in fact sessions, the notice in event sessions.
+artifacts:
+  fact:
+    lab_notebook: an excerpt from an electronic lab notebook
+    methods_draft: a methods-section draft
+    provenance_log: a data-provenance log
+    analysis_log: an analysis pipeline log
+    release_manifest: a data-release manifest
+  notice:
+    erratum: a journal erratum notice
+    data_ticket: a data-management ticket
+    email_forward: a forwarded email
+    chat_forward: a message forwarded from another channel
+
+people:
+  - [Aiko, principal investigator]
+  - [Rahul, postdoctoral researcher]
+  - [Mei, PhD student]
+  - [Tomasz, data manager]
+  - [Grace, lab manager]
+  - [Omar, biostatistician]
+  - [Elena, research engineer]
+  - [Felix, research software engineer]
+
+# Fill the prompts (conf/prompts/lineage.yaml): simulator.system and simulator.check, and with
+# agent and rests_on, the history and live task prompts.
+words:
+  team: research lab
+  assistant: results assistant, an AI agent that works with the lab's results registry
+  example: '"anything computed from that dataset is in question now"'
+  pasted: a notebook excerpt, log or notice
+  reader_assistant: results assistant
+  relations: >-
+    computed from, following, using, produced by, building on, including or relying on
+  agent: a results assistant for a research lab's results registry
+  rests_on: is computed from, produced by or otherwise rests on

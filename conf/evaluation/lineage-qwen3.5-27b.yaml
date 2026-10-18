@@ -1,0 +1,11 @@
+# Lineage evaluation with qwen3.5-27b as every evaluation-side model: the memory
+# writers, the baselines' internal calls and the live agent. The dataset is recorded with
+# gpt-6-luna (conf/generation/). Otherwise as lineage.yaml. Each method is
+# conf/methods/<name>.yaml; conditions are names from the dataset's protocol.json.
+providers: ../providers.yaml
+env_file: ../../.env
+model: qwen/qwen3.5-27b
+execution: {workers: 12, retries: 3}
+llm: {max_tokens: 8192, token_limit_field: max_completion_tokens, timeout_s: 180}
+methods: [none, flat, graph]
+conditions: [reuse]

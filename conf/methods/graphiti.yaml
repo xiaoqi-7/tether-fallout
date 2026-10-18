@@ -1,0 +1,13 @@
+# Graphiti 0.30.2 (graphiti-core, the engine behind Zep) used natively on FalkorDB: add_episode per
+# history session, search_ ranks facts and entities, the shared top_k/anchor_quota window, Graphiti's
+# own context string. Needs `docker run -d -p 16379:6379 falkordb/falkordb`.
+# src/pmem/evaluation/graphiti_memory.py.
+factory: pmem.evaluation.graphiti_memory:create
+options:
+  intro: memory holds records written from earlier sessions.
+  top_k: 10
+  anchor_quota: 2
+  embedding_model: BAAI/bge-small-en-v1.5
+  cache_dir: .pmem/embeddings
+  host: localhost
+  port: 16379

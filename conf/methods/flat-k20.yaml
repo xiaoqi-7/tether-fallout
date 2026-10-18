@@ -1,0 +1,13 @@
+# flat with top_k 20 for writer and live windows.
+# Window-size sweep; everything else is conf/methods/flat.yaml.
+factory: pmem.evaluation.records:create
+prompts: ../prompts/records.yaml
+options:
+  graph: false
+  memory_prompt: trust
+  retrieval:
+    ranking: hybrid
+    embedding_model: BAAI/bge-small-en-v1.5
+    top_k: 20
+    cache_dir: .pmem/embeddings
+    anchor_quota: 2

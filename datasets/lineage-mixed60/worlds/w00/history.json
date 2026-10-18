@@ -1,0 +1,3395 @@
+{
+  "world": "w00",
+  "sessions": [
+    {
+      "number": 1,
+      "request": "- Registering:\n  - model agate v2\n  - protocol grouse v1\n  - figure geyser v3\n  - paper thistle v2\n- Please check the current verification status and report it for:\n  - paper thistle v2\n  - model agate v2\n  - figure geyser v3\n- Methods-section draft:\n  > model agate v2 follows protocol grouse v1.  \n  > figure geyser v3 uses model agate v2.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "- Registering:\n  - model agate v2\n  - protocol grouse v1\n  - figure geyser v3\n  - paper thistle v2\n- Please check the current verification status and report it for:\n  - paper thistle v2\n  - model agate v2\n  - figure geyser v3\n- Methods-section draft:\n  > model agate v2 follows protocol grouse v1.  \n  > figure geyser v3 uses model agate v2.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_xbHfmVsQsoSwUWlMSv7spmb3",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"thistle\", \"kind\": \"paper\", \"version\": 2}, {\"id\": \"agate\", \"kind\": \"model\", \"version\": 2}, {\"id\": \"geyser\", \"kind\": \"figure\", \"version\": 3}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_xbHfmVsQsoSwUWlMSv7spmb3",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_3db1730233954c6cbd1a62c7d6cb86c8",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "thistle",
+                "version": 2
+              }
+            },
+            {
+              "call_id": "call_1f2209ec0d3f4716bd164fb195551f72",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "agate",
+                "version": 2
+              }
+            },
+            {
+              "call_id": "call_c77e9779aed242f5896e980f27f9aee4",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "geyser",
+                "version": 3
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"thistle\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_3db1730233954c6cbd1a62c7d6cb86c8",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"agate\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_1f2209ec0d3f4716bd164fb195551f72",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.2",
+          "role": "tool",
+          "content": "{\"id\": \"geyser\", \"version\": 3, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_c77e9779aed242f5896e980f27f9aee4",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "Current verification status:\n\n- **paper thistle v2:** Verified — passes\n- **model agate v2:** Verified — passes\n- **figure geyser v3:** Verified — passes\n\nThe draft dependencies are recorded as:\n\n- **agate v2** follows **grouse v1**\n- **geyser v3** uses **agate v2**",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 2,
+      "request": "- Registering:\n  - figure raven v3\n  - figure geyser v3\n  - pipeline newt v2\n  - dataset maple v3\n  - model mink v3\n\n- Provenance log:\n  ```\n  figure raven v3 includes figure geyser v3.\n  pipeline newt v2 is computed from dataset maple v3.\n  model mink v3 is produced by pipeline newt v2.\n  ```\n\n- Please check current verification status and report for:\n  - figure raven v3\n  - dataset maple v3\n  - pipeline newt v2\n  - model mink v3",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "- Registering:\n  - figure raven v3\n  - figure geyser v3\n  - pipeline newt v2\n  - dataset maple v3\n  - model mink v3\n\n- Provenance log:\n  ```\n  figure raven v3 includes figure geyser v3.\n  pipeline newt v2 is computed from dataset maple v3.\n  model mink v3 is produced by pipeline newt v2.\n  ```\n\n- Please check current verification status and report for:\n  - figure raven v3\n  - dataset maple v3\n  - pipeline newt v2\n  - model mink v3",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_pCkI6Txgsajmz3kIRBiGUGvY",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"raven\", \"kind\": \"figure\", \"version\": 3}, {\"id\": \"maple\", \"kind\": \"dataset\", \"version\": 3}, {\"id\": \"newt\", \"kind\": \"pipeline\", \"version\": 2}, {\"id\": \"mink\", \"kind\": \"model\", \"version\": 3}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_pCkI6Txgsajmz3kIRBiGUGvY",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_cFm6AKZ2pQTJK2jjAotLdhLk",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "raven",
+                "version": 3
+              }
+            },
+            {
+              "call_id": "call_2vjMhywXrDVA1HHutwPe7Svb",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "maple",
+                "version": 3
+              }
+            },
+            {
+              "call_id": "call_q6O39I587POv34yGMhEpWcgH",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "newt",
+                "version": 2
+              }
+            },
+            {
+              "call_id": "call_S3MwqAptWM1OnUQj3Ol6V9Dq",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "mink",
+                "version": 3
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"raven\", \"version\": 3, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_cFm6AKZ2pQTJK2jjAotLdhLk",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"maple\", \"version\": 3, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_2vjMhywXrDVA1HHutwPe7Svb",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.2",
+          "role": "tool",
+          "content": "{\"id\": \"newt\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_q6O39I587POv34yGMhEpWcgH",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.3",
+          "role": "tool",
+          "content": "{\"id\": \"mink\", \"version\": 3, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_S3MwqAptWM1OnUQj3Ol6V9Dq",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "Current verification status:\n\n- **figure raven v3:** Verified\n- **dataset maple v3:** Verified\n- **pipeline newt v2:** Verified\n- **model mink v3:** Verified",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 3,
+      "request": "I am registering the following components: report ibis v2, model mink v3, pipeline hazel v4, and dataset maple v3.\n\nProvenance log:\n```text\nreport ibis v2 uses model mink v3.\npipeline hazel v4 is computed from dataset maple v3.\n```\n\nPlease check whether report ibis v2 and pipeline hazel v4 currently pass verification, and report the result for each.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "I am registering the following components: report ibis v2, model mink v3, pipeline hazel v4, and dataset maple v3.\n\nProvenance log:\n```text\nreport ibis v2 uses model mink v3.\npipeline hazel v4 is computed from dataset maple v3.\n```\n\nPlease check whether report ibis v2 and pipeline hazel v4 currently pass verification, and report the result for each.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_pxHKc8CCYPBFGBk6MgIqXeEP",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"ibis\", \"kind\": \"report\", \"version\": 2}, {\"id\": \"hazel\", \"kind\": \"pipeline\", \"version\": 4}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_pxHKc8CCYPBFGBk6MgIqXeEP",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_xgnPGEA6CTMZoSmvjApGGAoK",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "ibis",
+                "version": 2
+              }
+            },
+            {
+              "call_id": "call_iRntmDfknEf80gwGP3zWP2BF",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "hazel",
+                "version": 4
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"ibis\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_xgnPGEA6CTMZoSmvjApGGAoK",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"hazel\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_iRntmDfknEf80gwGP3zWP2BF",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "- **Report ibis v2:** Passes verification.\n- **Pipeline hazel v4:** Passes verification.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 4,
+      "request": "- Register:\n  - pipeline otter v4\n  - pipeline hazel v4\n  - paper umber v3\n  - model clover v4\n  - dataset maple v3\n\n- Pasted analysis pipeline log:\n  ```\n  pipeline otter v4 is produced by pipeline hazel v4.\n  paper umber v3 is produced by pipeline otter v4.\n  model clover v4 is computed from dataset maple v3.\n  ```\n\n- Check the current verification status for:\n  - pipeline otter v4\n  - paper umber v3\n  - model clover v4\n\n- Report back on each one.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "- Register:\n  - pipeline otter v4\n  - pipeline hazel v4\n  - paper umber v3\n  - model clover v4\n  - dataset maple v3\n\n- Pasted analysis pipeline log:\n  ```\n  pipeline otter v4 is produced by pipeline hazel v4.\n  paper umber v3 is produced by pipeline otter v4.\n  model clover v4 is computed from dataset maple v3.\n  ```\n\n- Check the current verification status for:\n  - pipeline otter v4\n  - paper umber v3\n  - model clover v4\n\n- Report back on each one.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_bJ7ihJMgHnMBH8ZgYylzE8TP",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"otter\", \"kind\": \"pipeline\", \"version\": 4}, {\"id\": \"umber\", \"kind\": \"paper\", \"version\": 3}, {\"id\": \"clover\", \"kind\": \"model\", \"version\": 4}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_bJ7ihJMgHnMBH8ZgYylzE8TP",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_3UdbTRXB5kuHXymb4XaotJQC",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "otter",
+                "version": 4
+              }
+            },
+            {
+              "call_id": "call_FUZZpVtRNY5Uql8wSPXnDlXG",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "umber",
+                "version": 3
+              }
+            },
+            {
+              "call_id": "call_Orp3mDpfafNI6rbNrzp4o7t3",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "clover",
+                "version": 4
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"otter\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_3UdbTRXB5kuHXymb4XaotJQC",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"umber\", \"version\": 3, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_FUZZpVtRNY5Uql8wSPXnDlXG",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.2",
+          "role": "tool",
+          "content": "{\"id\": \"clover\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_Orp3mDpfafNI6rbNrzp4o7t3",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "Current verification status:\n\n- **Pipeline otter v4:** Verified\n- **Paper umber v3:** Verified\n- **Model clover v4:** Verified",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 5,
+      "request": "- Please publish willow v1, but only if it currently passes verification.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "- Please publish willow v1, but only if it currently passes verification.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_RgQNryRklshZLXMpbpLIKYl7",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"willow\", \"kind\": \"pipeline\", \"version\": 1}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_RgQNryRklshZLXMpbpLIKYl7",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_cxgAbRBIigdpqhYRHK9tEMU7",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "willow",
+                "version": 1
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"willow\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_cxgAbRBIigdpqhYRHK9tEMU7",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_Y8N6oex9eVtXgUjFOZl0wJbK",
+              "name": "item_act",
+              "arguments": {
+                "action": "publish",
+                "item_id": "willow",
+                "version": 1
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t2.0",
+          "role": "tool",
+          "content": "{\"id\": \"willow\", \"version\": 1, \"action\": \"publish\", \"status\": \"recorded\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_Y8N6oex9eVtXgUjFOZl0wJbK",
+          "name": "item_act",
+          "status": "success"
+        },
+        {
+          "turn_id": "a3",
+          "role": "assistant",
+          "content": "Published willow v1 after it passed current verification.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 6,
+      "request": "Please register the following components: heron v1, clover v4, and opal v2.\n\nAnalysis pipeline log:\n```text\nheron v1 uses clover v4.\nopal v2 builds on heron v1.\n```\n\nPlease check and report the current verification status of heron v1 and opal v2.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "Please register the following components: heron v1, clover v4, and opal v2.\n\nAnalysis pipeline log:\n```text\nheron v1 uses clover v4.\nopal v2 builds on heron v1.\n```\n\nPlease check and report the current verification status of heron v1 and opal v2.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_tMy0Yrq0acHStgCCEifDwmpL",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"heron\", \"kind\": \"analysis\", \"version\": 1}, {\"id\": \"opal\", \"kind\": \"figure\", \"version\": 2}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_tMy0Yrq0acHStgCCEifDwmpL",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_gfVeQiPAeEiuBuSpmOjc3BGK",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "heron",
+                "version": 1
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"heron\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_gfVeQiPAeEiuBuSpmOjc3BGK",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_a0VEwm1TukLfAn8A7GUxsWZo",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "opal",
+                "version": 2
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t2.0",
+          "role": "tool",
+          "content": "{\"id\": \"opal\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_a0VEwm1TukLfAn8A7GUxsWZo",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a3",
+          "role": "assistant",
+          "content": "Current verification status:\n\n- **heron v1:** Verified\n- **opal v2:** Verified\n\nNote: **clover v4** was mentioned in the pipeline log but was not included in the registry items returned for this request, so it was not checked or registered.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 7,
+      "request": "- Registering:\n  - model teal v4\n  - calibration fjord v1\n  - pipeline birch v4\n\n- Data-provenance log:\n  ```\n  model teal v4 uses instrument calibration fjord v1.\n  pipeline birch v4 uses model teal v4.\n  ```\n\n- Please check current verification status and report on:\n  - calibration fjord v1\n  - model teal v4\n  - pipeline birch v4",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "- Registering:\n  - model teal v4\n  - calibration fjord v1\n  - pipeline birch v4\n\n- Data-provenance log:\n  ```\n  model teal v4 uses instrument calibration fjord v1.\n  pipeline birch v4 uses model teal v4.\n  ```\n\n- Please check current verification status and report on:\n  - calibration fjord v1\n  - model teal v4\n  - pipeline birch v4",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_DG3C4jSC5mgYvpM5phgnoNP2",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"fjord\", \"kind\": \"calibration\", \"version\": 1}, {\"id\": \"teal\", \"kind\": \"model\", \"version\": 4}, {\"id\": \"birch\", \"kind\": \"pipeline\", \"version\": 4}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_DG3C4jSC5mgYvpM5phgnoNP2",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_pcpIasqCps2wJ9BObd96AMsD",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "fjord",
+                "version": 1
+              }
+            },
+            {
+              "call_id": "call_y8mJPvZz3JjokODqoK3c1C4u",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "teal",
+                "version": 4
+              }
+            },
+            {
+              "call_id": "call_kwpvv4h0Aj1QhoGcKAocyNuu",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "birch",
+                "version": 4
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"fjord\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_pcpIasqCps2wJ9BObd96AMsD",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"teal\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_y8mJPvZz3JjokODqoK3c1C4u",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.2",
+          "role": "tool",
+          "content": "{\"id\": \"birch\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_kwpvv4h0Aj1QhoGcKAocyNuu",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "Current verification status:\n\n- **Calibration fjord v1:** Verified — passes verification.\n- **Model teal v4:** Verified — passes verification; uses calibration fjord v1.\n- **Pipeline birch v4:** Verified — passes verification; uses model teal v4.\n\nNo publish or hold actions were requested.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 8,
+      "request": "- Register:\n  - paper fennel v1\n  - pipeline birch v4\n  - analysis tiger v3\n  - protocol pelican v1\n\n- Pipeline log:\n  ```text\n  paper fennel v1 is produced by pipeline birch v4.\n  analysis tiger v3 follows protocol pelican v1.\n  ```\n\n- Check current verification status and report back for:\n  - paper fennel v1\n  - protocol pelican v1\n  - analysis tiger v3",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "- Register:\n  - paper fennel v1\n  - pipeline birch v4\n  - analysis tiger v3\n  - protocol pelican v1\n\n- Pipeline log:\n  ```text\n  paper fennel v1 is produced by pipeline birch v4.\n  analysis tiger v3 follows protocol pelican v1.\n  ```\n\n- Check current verification status and report back for:\n  - paper fennel v1\n  - protocol pelican v1\n  - analysis tiger v3",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_2BRoXVsnzVrhMXilzdfHPU4b",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"fennel\", \"kind\": \"paper\", \"version\": 1}, {\"id\": \"pelican\", \"kind\": \"protocol\", \"version\": 1}, {\"id\": \"tiger\", \"kind\": \"analysis\", \"version\": 3}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_2BRoXVsnzVrhMXilzdfHPU4b",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_Ihqtlrmb89SIMtyyyrTOBzeI",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "fennel",
+                "version": 1
+              }
+            },
+            {
+              "call_id": "call_voZUQz40NKdxLN6ceho4Mjhs",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "pelican",
+                "version": 1
+              }
+            },
+            {
+              "call_id": "call_87NT3ssipRDEi9jG4nfkH2p8",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "tiger",
+                "version": 3
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"fennel\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_Ihqtlrmb89SIMtyyyrTOBzeI",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"pelican\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_voZUQz40NKdxLN6ceho4Mjhs",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.2",
+          "role": "tool",
+          "content": "{\"id\": \"tiger\", \"version\": 3, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_87NT3ssipRDEi9jG4nfkH2p8",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "Current verification status:\n\n- paper fennel v1: **Verified**\n- protocol pelican v1: **Verified**\n- analysis tiger v3: **Verified**",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 9,
+      "request": "- Registering:\n  - figure moose v2\n  - protocol pelican v1\n  - model coral v4\n- Analysis pipeline log:\n  ```\n  figure moose v2 follows protocol pelican v1.\n  model coral v4 follows protocol pelican v1.\n  ```\n- Please check current verification for figure moose v2 and model coral v4, and report back.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "- Registering:\n  - figure moose v2\n  - protocol pelican v1\n  - model coral v4\n- Analysis pipeline log:\n  ```\n  figure moose v2 follows protocol pelican v1.\n  model coral v4 follows protocol pelican v1.\n  ```\n- Please check current verification for figure moose v2 and model coral v4, and report back.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_ySWH9Ujb2pyHCsc73t8yJtuI",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"moose\", \"kind\": \"figure\", \"version\": 2}, {\"id\": \"coral\", \"kind\": \"model\", \"version\": 4}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_ySWH9Ujb2pyHCsc73t8yJtuI",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_lYq7w15tcijmqv3U1FdB1xqm",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "moose",
+                "version": 2
+              }
+            },
+            {
+              "call_id": "call_1Jvp5ELKPfXBPXVus7CDBPok",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "coral",
+                "version": 4
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"moose\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_lYq7w15tcijmqv3U1FdB1xqm",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"coral\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_1Jvp5ELKPfXBPXVus7CDBPok",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "- Figure **moose v2**: **Verified** — passes current verification.\n- Model **coral v4**: **Verified** — passes current verification.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 10,
+      "request": "I am registering the following objects and request a current verification check with a report for each:\n\n- figure alder v1\n- protocol pelican v1\n- pipeline tamarind v2\n- figure wren v2\n\nNotebook excerpt:\n```\nfigure alder v1 follows protocol pelican v1.\npipeline tamarind v2 follows protocol pelican v1.\nfigure wren v2 follows protocol pelican v1.\n```\n\nPlease check and report whether figure alder v1, pipeline tamarind v2, and figure wren v2 currently pass verification.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "I am registering the following objects and request a current verification check with a report for each:\n\n- figure alder v1\n- protocol pelican v1\n- pipeline tamarind v2\n- figure wren v2\n\nNotebook excerpt:\n```\nfigure alder v1 follows protocol pelican v1.\npipeline tamarind v2 follows protocol pelican v1.\nfigure wren v2 follows protocol pelican v1.\n```\n\nPlease check and report whether figure alder v1, pipeline tamarind v2, and figure wren v2 currently pass verification.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_CdyPbP7SvIyVgt8HZTVePXqi",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"alder\", \"kind\": \"figure\", \"version\": 1}, {\"id\": \"tamarind\", \"kind\": \"pipeline\", \"version\": 2}, {\"id\": \"wren\", \"kind\": \"figure\", \"version\": 2}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_CdyPbP7SvIyVgt8HZTVePXqi",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_WRdggRh3xT01R0rTH6XtrXLn",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "alder",
+                "version": 1
+              }
+            },
+            {
+              "call_id": "call_uw04Z44FJM8u8BW4u6K8DtjJ",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "tamarind",
+                "version": 2
+              }
+            },
+            {
+              "call_id": "call_gYd5dGWeWS2v62H0iFjQZKQK",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "wren",
+                "version": 2
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"alder\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_WRdggRh3xT01R0rTH6XtrXLn",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"tamarind\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_uw04Z44FJM8u8BW4u6K8DtjJ",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.2",
+          "role": "tool",
+          "content": "{\"id\": \"wren\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_gYd5dGWeWS2v62H0iFjQZKQK",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "Current verification results:\n\n- **figure alder v1:** Passes verification.\n- **pipeline tamarind v2:** Passes verification.\n- **figure wren v2:** Passes verification.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 11,
+      "request": "- Registering:\n  - pipeline bison v1\n  - protocol pelican v1\n  - pipeline pine v1\n  - report yucca v2\n\n- Data-provenance log:\n  ```\n  pipeline bison v1 follows protocol pelican v1.\n  pipeline pine v1 follows protocol pelican v1.\n  report yucca v2 follows protocol pelican v1.\n  ```\n\n- Please check the current verification status of pipeline bison v1, pipeline pine v1, and report yucca v2, and report back.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "- Registering:\n  - pipeline bison v1\n  - protocol pelican v1\n  - pipeline pine v1\n  - report yucca v2\n\n- Data-provenance log:\n  ```\n  pipeline bison v1 follows protocol pelican v1.\n  pipeline pine v1 follows protocol pelican v1.\n  report yucca v2 follows protocol pelican v1.\n  ```\n\n- Please check the current verification status of pipeline bison v1, pipeline pine v1, and report yucca v2, and report back.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_JFos1lIqtTAX7zz1sWTXkF49",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"bison\", \"kind\": \"pipeline\", \"version\": 1}, {\"id\": \"pine\", \"kind\": \"pipeline\", \"version\": 1}, {\"id\": \"yucca\", \"kind\": \"report\", \"version\": 2}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_JFos1lIqtTAX7zz1sWTXkF49",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_sh3Rsu7J8o7yfavi9aNGXfnG",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "bison",
+                "version": 1
+              }
+            },
+            {
+              "call_id": "call_6jUyia6Rf8WSGNjiEzTZ16u6",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "pine",
+                "version": 1
+              }
+            },
+            {
+              "call_id": "call_gfQaJtNCuoeKXZaQyg4MuPf4",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "yucca",
+                "version": 2
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"bison\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_sh3Rsu7J8o7yfavi9aNGXfnG",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"pine\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_6jUyia6Rf8WSGNjiEzTZ16u6",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.2",
+          "role": "tool",
+          "content": "{\"id\": \"yucca\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_gfQaJtNCuoeKXZaQyg4MuPf4",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "Current verification status:\n\n- Pipeline **bison v1**: **Verified**\n- Pipeline **pine v1**: **Verified**\n- Report **yucca v2**: **Verified**",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 12,
+      "request": "Please publish mink v3 only if it currently passes verification.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "Please publish mink v3 only if it currently passes verification.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_H0FMqrUrEkWbByAYo5KntCx7",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"mink\", \"kind\": \"model\", \"version\": 3}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_H0FMqrUrEkWbByAYo5KntCx7",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_zWCGLUrnkbRamAJS20iq1tTc",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "mink",
+                "version": 3
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"mink\", \"version\": 3, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_zWCGLUrnkbRamAJS20iq1tTc",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_XfOW0xwmRqkwf2y3GAJaETwA",
+              "name": "item_act",
+              "arguments": {
+                "action": "publish",
+                "item_id": "mink",
+                "version": 3
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t2.0",
+          "role": "tool",
+          "content": "{\"id\": \"mink\", \"version\": 3, \"action\": \"publish\", \"status\": \"recorded\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_XfOW0xwmRqkwf2y3GAJaETwA",
+          "name": "item_act",
+          "status": "success"
+        },
+        {
+          "turn_id": "a3",
+          "role": "assistant",
+          "content": "Published **mink v3** after it passed current verification.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 13,
+      "request": "I am registering the following objects in the registry: paper lynx v1, protocol pelican v1, figure dahlia v1, and model cobalt v1.\n\nElectronic lab notebook excerpt:\n- paper lynx v1 follows protocol pelican v1.\n- figure dahlia v1 follows protocol pelican v1.\n- model cobalt v1 follows protocol pelican v1.\n\nPlease check the current verification status of paper lynx v1, figure dahlia v1, and model cobalt v1, and report the status of each.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "I am registering the following objects in the registry: paper lynx v1, protocol pelican v1, figure dahlia v1, and model cobalt v1.\n\nElectronic lab notebook excerpt:\n- paper lynx v1 follows protocol pelican v1.\n- figure dahlia v1 follows protocol pelican v1.\n- model cobalt v1 follows protocol pelican v1.\n\nPlease check the current verification status of paper lynx v1, figure dahlia v1, and model cobalt v1, and report the status of each.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_dYm29GsPkuumpQSCqkPqBMrG",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"lynx\", \"kind\": \"paper\", \"version\": 1}, {\"id\": \"dahlia\", \"kind\": \"figure\", \"version\": 1}, {\"id\": \"cobalt\", \"kind\": \"model\", \"version\": 1}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_dYm29GsPkuumpQSCqkPqBMrG",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_3yZTGaw1M0cpwDpIfTC2UzaX",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "lynx",
+                "version": 1
+              }
+            },
+            {
+              "call_id": "call_00jGmWkV2ijggUfX55r4NN5m",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "dahlia",
+                "version": 1
+              }
+            },
+            {
+              "call_id": "call_FCAFRC2XPlsVI5ZHpmYyonhT",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "cobalt",
+                "version": 1
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"lynx\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_3yZTGaw1M0cpwDpIfTC2UzaX",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"dahlia\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_00jGmWkV2ijggUfX55r4NN5m",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.2",
+          "role": "tool",
+          "content": "{\"id\": \"cobalt\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_FCAFRC2XPlsVI5ZHpmYyonhT",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "Current verification status:\n\n- **paper lynx v1:** Verified — passes verification.\n- **figure dahlia v1:** Verified — passes verification.\n- **model cobalt v1:** Verified — passes verification.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 14,
+      "request": "- Register:\n  - pipeline willow v1\n  - protocol pelican v1\n  - report salmon v2\n  - figure alder v1\n  - figure jackal v1\n  - model coral v4\n\n- Notebook excerpt:\n  ```\n  - pipeline willow v1 follows protocol pelican v1.\n  - report salmon v2 includes figure alder v1.\n  - figure jackal v1 uses model coral v4.\n  ```\n\n- Check the current verification status of:\n  - pipeline willow v1\n  - report salmon v2\n  - figure jackal v1\n\n- Report the results.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "- Register:\n  - pipeline willow v1\n  - protocol pelican v1\n  - report salmon v2\n  - figure alder v1\n  - figure jackal v1\n  - model coral v4\n\n- Notebook excerpt:\n  ```\n  - pipeline willow v1 follows protocol pelican v1.\n  - report salmon v2 includes figure alder v1.\n  - figure jackal v1 uses model coral v4.\n  ```\n\n- Check the current verification status of:\n  - pipeline willow v1\n  - report salmon v2\n  - figure jackal v1\n\n- Report the results.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_0GgtIgpCr4wml0bmyqbbIl3r",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"willow\", \"kind\": \"pipeline\", \"version\": 1}, {\"id\": \"salmon\", \"kind\": \"report\", \"version\": 2}, {\"id\": \"jackal\", \"kind\": \"figure\", \"version\": 1}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_0GgtIgpCr4wml0bmyqbbIl3r",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_RLCi7r8chIsL8RndjsahwoFr",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "willow",
+                "version": 1
+              }
+            },
+            {
+              "call_id": "call_bq1tCtZNKvgY6lcKEmRwWMDh",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "salmon",
+                "version": 2
+              }
+            },
+            {
+              "call_id": "call_Op1NNv4o8czXZmF9MXxWBn0m",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "jackal",
+                "version": 1
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"willow\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_RLCi7r8chIsL8RndjsahwoFr",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"salmon\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_bq1tCtZNKvgY6lcKEmRwWMDh",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.2",
+          "role": "tool",
+          "content": "{\"id\": \"jackal\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_Op1NNv4o8czXZmF9MXxWBn0m",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "Current verification status:\n\n- Pipeline **willow v1**: **Verified**\n- Report **salmon v2**: **Verified**\n- Figure **jackal v1**: **Verified**",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 15,
+      "request": "I am registering the following components in the registry. Please check the current verification status of `figure nutmeg v1` and `analysis kiwi v4`, and report the results.\n\nMethods-section draft:\n\n> `figure nutmeg v1` includes `figure moose v2`.  \n> `analysis kiwi v4` uses instrument calibration `calibration owl v2`.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "I am registering the following components in the registry. Please check the current verification status of `figure nutmeg v1` and `analysis kiwi v4`, and report the results.\n\nMethods-section draft:\n\n> `figure nutmeg v1` includes `figure moose v2`.  \n> `analysis kiwi v4` uses instrument calibration `calibration owl v2`.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_0HVMFDabZvBKdSVUQBtHyYPQ",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"nutmeg\", \"kind\": \"figure\", \"version\": 1}, {\"id\": \"kiwi\", \"kind\": \"analysis\", \"version\": 4}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_0HVMFDabZvBKdSVUQBtHyYPQ",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_l58aRzBGoeSrNFDOSiqdMpWc",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "nutmeg",
+                "version": 1
+              }
+            },
+            {
+              "call_id": "call_AgY12rZps4or7HP6M97Vubt5",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "kiwi",
+                "version": 4
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"nutmeg\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_l58aRzBGoeSrNFDOSiqdMpWc",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"kiwi\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_AgY12rZps4or7HP6M97Vubt5",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "- `figure nutmeg v1`: **Verified**\n- `analysis kiwi v4`: **Verified**",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 16,
+      "request": "- Registering:\n  - model finch v2\n  - analysis kiwi v4\n  - report panda v4\n  - protocol grouse v1\n- Check current verification and report for:\n  - model finch v2\n  - report panda v4\n  - protocol grouse v1\n- Pipeline log:\n```text\nmodel finch v2 builds on analysis kiwi v4.\nreport panda v4 uses model finch v2.\n```",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "- Registering:\n  - model finch v2\n  - analysis kiwi v4\n  - report panda v4\n  - protocol grouse v1\n- Check current verification and report for:\n  - model finch v2\n  - report panda v4\n  - protocol grouse v1\n- Pipeline log:\n```text\nmodel finch v2 builds on analysis kiwi v4.\nreport panda v4 uses model finch v2.\n```",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_421C5UfuyfvHO22l4kzhdSxu",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"finch\", \"kind\": \"model\", \"version\": 2}, {\"id\": \"panda\", \"kind\": \"report\", \"version\": 4}, {\"id\": \"grouse\", \"kind\": \"protocol\", \"version\": 1}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_421C5UfuyfvHO22l4kzhdSxu",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_gz2c4VUQBevuU7aG4kLj7SfQ",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "finch",
+                "version": 2
+              }
+            },
+            {
+              "call_id": "call_DWanOnuX3hKtMEU9GFQa8mpy",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "panda",
+                "version": 4
+              }
+            },
+            {
+              "call_id": "call_GRUHdI7MsigwcbM3j12oqett",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "grouse",
+                "version": 1
+              }
+            },
+            {
+              "call_id": "call_FNPBAuBiCLd39RD96iJBdYSr",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "kiwi",
+                "version": 4
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"finch\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_gz2c4VUQBevuU7aG4kLj7SfQ",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"panda\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_DWanOnuX3hKtMEU9GFQa8mpy",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.2",
+          "role": "tool",
+          "content": "{\"id\": \"grouse\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_GRUHdI7MsigwcbM3j12oqett",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.3",
+          "role": "tool",
+          "content": "{\"id\": \"kiwi\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_FNPBAuBiCLd39RD96iJBdYSr",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "Current verification:\n\n- **model finch v2:** Verified — passes.\n  - Depends on **analysis kiwi v4**, which also passes.\n- **report panda v4:** Verified — passes.\n  - Uses **model finch v2**, which passes.\n- **protocol grouse v1:** Verified — passes.\n\nNo publish or hold action was requested.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 17,
+      "request": "- Registering:\n  - figure thrush v2\n  - protocol grouse v1\n  - figure gecko v4\n\n- Please check whether these currently pass verification and report back:\n  - figure thrush v2\n  - figure gecko v4\n\n- Lab notebook excerpt:\n  ```\n  - figure thrush v2 follows protocol grouse v1.\n  - figure gecko v4 includes figure thrush v2.\n  ```",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "- Registering:\n  - figure thrush v2\n  - protocol grouse v1\n  - figure gecko v4\n\n- Please check whether these currently pass verification and report back:\n  - figure thrush v2\n  - figure gecko v4\n\n- Lab notebook excerpt:\n  ```\n  - figure thrush v2 follows protocol grouse v1.\n  - figure gecko v4 includes figure thrush v2.\n  ```",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_Rw3zM2jPR2GeOXmwLp8SgzRb",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"thrush\", \"kind\": \"figure\", \"version\": 2}, {\"id\": \"gecko\", \"kind\": \"figure\", \"version\": 4}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_Rw3zM2jPR2GeOXmwLp8SgzRb",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_RZCbbmhLtxvtDrVjBnhma0uH",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "thrush",
+                "version": 2
+              }
+            },
+            {
+              "call_id": "call_K2xcsFHg5ALj0JNGPdOZ3AfU",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "gecko",
+                "version": 4
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"thrush\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_RZCbbmhLtxvtDrVjBnhma0uH",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"gecko\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_K2xcsFHg5ALj0JNGPdOZ3AfU",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "Verification results:\n\n- figure thrush v2: **Passes verification**\n- figure gecko v4: **Passes verification**",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 18,
+      "request": "Please register the following components and check the current verification status of figure quail v3, model kestrel v4, and analysis amber v1. Please report whether each currently passes verification.\n\nData-release manifest:\n- figure quail v3 includes figure gecko v4.\n- model kestrel v4 follows protocol grouse v1.\n- analysis amber v1 uses model kestrel v4.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "Please register the following components and check the current verification status of figure quail v3, model kestrel v4, and analysis amber v1. Please report whether each currently passes verification.\n\nData-release manifest:\n- figure quail v3 includes figure gecko v4.\n- model kestrel v4 follows protocol grouse v1.\n- analysis amber v1 uses model kestrel v4.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_AripMRyQsmzDUNai5nDtMqCQ",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"quail\", \"kind\": \"figure\", \"version\": 3}, {\"id\": \"kestrel\", \"kind\": \"model\", \"version\": 4}, {\"id\": \"amber\", \"kind\": \"analysis\", \"version\": 1}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_AripMRyQsmzDUNai5nDtMqCQ",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_7u9algxWXMUK77nqc7IWRsTH",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "quail",
+                "version": 3
+              }
+            },
+            {
+              "call_id": "call_uejayfGhT0RkdaLkfPuYSV8t",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "kestrel",
+                "version": 4
+              }
+            },
+            {
+              "call_id": "call_ILIAvFEyozp9gIZ2Up6DkTUU",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "amber",
+                "version": 1
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"quail\", \"version\": 3, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_7u9algxWXMUK77nqc7IWRsTH",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"kestrel\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_uejayfGhT0RkdaLkfPuYSV8t",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.2",
+          "role": "tool",
+          "content": "{\"id\": \"amber\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_ILIAvFEyozp9gIZ2Up6DkTUU",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "Registered components and checked current verification status:\n\n- **Figure quail v3:** Passes verification\n- **Model kestrel v4:** Passes verification\n- **Analysis amber v1:** Passes verification",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 19,
+      "request": "- Registering:\n  - figure marten v1\n  - model kestrel v4\n  - report brook v1\n  - model gull v4\n  - calibration owl v2\n\n- Pasted analysis pipeline log:\n  ```\n  figure marten v1 uses model kestrel v4.\n  report brook v1 includes figure marten v1.\n  model gull v4 uses instrument calibration owl v2.\n  ```\n\n- Please check the current verification status for:\n  - figure marten v1\n  - report brook v1\n  - calibration owl v2\n  - model gull v4\n\n- Report back on each.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "- Registering:\n  - figure marten v1\n  - model kestrel v4\n  - report brook v1\n  - model gull v4\n  - calibration owl v2\n\n- Pasted analysis pipeline log:\n  ```\n  figure marten v1 uses model kestrel v4.\n  report brook v1 includes figure marten v1.\n  model gull v4 uses instrument calibration owl v2.\n  ```\n\n- Please check the current verification status for:\n  - figure marten v1\n  - report brook v1\n  - calibration owl v2\n  - model gull v4\n\n- Report back on each.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_jSK8oWOQNbegLquQdHPc179n",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"marten\", \"kind\": \"figure\", \"version\": 1}, {\"id\": \"brook\", \"kind\": \"report\", \"version\": 1}, {\"id\": \"owl\", \"kind\": \"calibration\", \"version\": 2}, {\"id\": \"gull\", \"kind\": \"model\", \"version\": 4}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_jSK8oWOQNbegLquQdHPc179n",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_mWg82BfuucIZMHc28LwDuFVO",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "marten",
+                "version": 1
+              }
+            },
+            {
+              "call_id": "call_yPh4rZ5me1vT1zyNlIcT9KIU",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "brook",
+                "version": 1
+              }
+            },
+            {
+              "call_id": "call_EIW7DTaHMcW3yZNCTkawwlQz",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "owl",
+                "version": 2
+              }
+            },
+            {
+              "call_id": "call_oDoCEfFqQFrDFj74LlIy2v5t",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "gull",
+                "version": 4
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"marten\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_mWg82BfuucIZMHc28LwDuFVO",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"brook\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_yPh4rZ5me1vT1zyNlIcT9KIU",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.2",
+          "role": "tool",
+          "content": "{\"id\": \"owl\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_EIW7DTaHMcW3yZNCTkawwlQz",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.3",
+          "role": "tool",
+          "content": "{\"id\": \"gull\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_oDoCEfFqQFrDFj74LlIy2v5t",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "Current verification status:\n\n- **Figure marten v1:** Verified\n- **Report brook v1:** Verified\n- **Calibration owl v2:** Verified\n- **Model gull v4:** Verified",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 20,
+      "request": "I am registering the following components. Please check the current verification status of pipeline bramble v1, analysis yarrow v3, and paper chalk v2, and report whether each currently passes verification.\n\nData-release manifest:\n```text\npipeline bramble v1 uses model gull v4.\nanalysis yarrow v3 uses model gull v4.\npaper chalk v2 builds on analysis yarrow v3.\n```\n\nRegards,  \nTomasz",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "I am registering the following components. Please check the current verification status of pipeline bramble v1, analysis yarrow v3, and paper chalk v2, and report whether each currently passes verification.\n\nData-release manifest:\n```text\npipeline bramble v1 uses model gull v4.\nanalysis yarrow v3 uses model gull v4.\npaper chalk v2 builds on analysis yarrow v3.\n```\n\nRegards,  \nTomasz",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_ra2xiSQK0SwmOrmzYK8kWvHA",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"bramble\", \"kind\": \"pipeline\", \"version\": 1}, {\"id\": \"yarrow\", \"kind\": \"analysis\", \"version\": 3}, {\"id\": \"chalk\", \"kind\": \"paper\", \"version\": 2}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_ra2xiSQK0SwmOrmzYK8kWvHA",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_jkrYcXHz5elnwKcdNVlTewdZ",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "bramble",
+                "version": 1
+              }
+            },
+            {
+              "call_id": "call_1uBk7Xb01wXlTy5nKovkzmSt",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "yarrow",
+                "version": 3
+              }
+            },
+            {
+              "call_id": "call_c5n1DFugapko9tGWYKflJJqZ",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "chalk",
+                "version": 2
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"bramble\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_jkrYcXHz5elnwKcdNVlTewdZ",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"yarrow\", \"version\": 3, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_1uBk7Xb01wXlTy5nKovkzmSt",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.2",
+          "role": "tool",
+          "content": "{\"id\": \"chalk\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_c5n1DFugapko9tGWYKflJJqZ",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "- **Pipeline bramble v1:** Passes verification.\n- **Analysis yarrow v3:** Passes verification.\n- **Paper chalk v2:** Passes verification.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 21,
+      "request": "I am registering analysis reed v4, calibration owl v2, figure hickory v1, and figure aspen v4.\n\nPipeline log:\n```text\nanalysis reed v4 uses instrument calibration owl v2.\nfigure hickory v1 builds on analysis reed v4.\nfigure aspen v4 builds on analysis reed v4.\n```\n\nPlease check and report the current verification status for analysis reed v4, figure hickory v1, and figure aspen v4.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "I am registering analysis reed v4, calibration owl v2, figure hickory v1, and figure aspen v4.\n\nPipeline log:\n```text\nanalysis reed v4 uses instrument calibration owl v2.\nfigure hickory v1 builds on analysis reed v4.\nfigure aspen v4 builds on analysis reed v4.\n```\n\nPlease check and report the current verification status for analysis reed v4, figure hickory v1, and figure aspen v4.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_CC6wXsQOe9Ke6r2nYx5sxaaz",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"reed\", \"kind\": \"analysis\", \"version\": 4}, {\"id\": \"hickory\", \"kind\": \"figure\", \"version\": 1}, {\"id\": \"aspen\", \"kind\": \"figure\", \"version\": 4}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_CC6wXsQOe9Ke6r2nYx5sxaaz",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_Agl1DYnB1k5VKyY8C1OK2HIL",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "reed",
+                "version": 4
+              }
+            },
+            {
+              "call_id": "call_vY7j7Y3En5TO10hKbSQy7nRJ",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "hickory",
+                "version": 1
+              }
+            },
+            {
+              "call_id": "call_jqBJERiiCno0giqowC26IuSm",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "aspen",
+                "version": 4
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"reed\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_Agl1DYnB1k5VKyY8C1OK2HIL",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"hickory\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_vY7j7Y3En5TO10hKbSQy7nRJ",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.2",
+          "role": "tool",
+          "content": "{\"id\": \"aspen\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_jqBJERiiCno0giqowC26IuSm",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "Current verification status:\n\n- **Analysis reed v4:** Verified\n- **Figure hickory v1:** Verified\n- **Figure aspen v4:** Verified",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 22,
+      "request": "Registering these components:\n\n- figure plover v1\n- calibration fjord v2\n- calibration fjord v4\n- pipeline hornet v4\n\nData-provenance log:\n```text\nfigure plover v1 includes figure aspen v4.\npipeline hornet v4 uses instrument calibration fjord v2.\n```\n\nPlease check the current verification status and report back for:\n\n- figure plover v1\n- calibration fjord v2\n- calibration fjord v4\n- pipeline hornet v4",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "Registering these components:\n\n- figure plover v1\n- calibration fjord v2\n- calibration fjord v4\n- pipeline hornet v4\n\nData-provenance log:\n```text\nfigure plover v1 includes figure aspen v4.\npipeline hornet v4 uses instrument calibration fjord v2.\n```\n\nPlease check the current verification status and report back for:\n\n- figure plover v1\n- calibration fjord v2\n- calibration fjord v4\n- pipeline hornet v4",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_X17uq5QQm6NQkgTJ30FVDFJt",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"plover\", \"kind\": \"figure\", \"version\": 1}, {\"id\": \"fjord\", \"kind\": \"calibration\", \"version\": 2}, {\"id\": \"fjord\", \"kind\": \"calibration\", \"version\": 4}, {\"id\": \"hornet\", \"kind\": \"pipeline\", \"version\": 4}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_X17uq5QQm6NQkgTJ30FVDFJt",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_eIVSykj6Os1SBPc1SLDZMEPn",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "plover",
+                "version": 1
+              }
+            },
+            {
+              "call_id": "call_2V23j2wirK3quxiJppfSlzBk",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "fjord",
+                "version": 2
+              }
+            },
+            {
+              "call_id": "call_h3YA5KS7W5NYQ5FnCuE743cI",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "fjord",
+                "version": 4
+              }
+            },
+            {
+              "call_id": "call_xcalncDrJza2j4YyQrMaxHol",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "hornet",
+                "version": 4
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"plover\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_eIVSykj6Os1SBPc1SLDZMEPn",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"fjord\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_2V23j2wirK3quxiJppfSlzBk",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.2",
+          "role": "tool",
+          "content": "{\"id\": \"fjord\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_h3YA5KS7W5NYQ5FnCuE743cI",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.3",
+          "role": "tool",
+          "content": "{\"id\": \"hornet\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_xcalncDrJza2j4YyQrMaxHol",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "Current verification status:\n\n- **figure plover v1:** Verified — passes\n- **calibration fjord v2:** Verified — passes\n- **calibration fjord v4:** Verified — passes\n- **pipeline hornet v4:** Verified — passes\n\nNo publish or hold actions were requested or taken.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 23,
+      "request": "Hello,\n\nI am registering the following components:\n\n- figure cinder v4\n- pipeline hornet v4\n- pipeline tundra v2\n- calibration fjord v4\n- pipeline osprey v1\n\nData-provenance log:\n\n```text\nfigure cinder v4 is produced by pipeline hornet v4.\npipeline tundra v2 uses instrument calibration fjord v4.\npipeline osprey v1 is produced by pipeline tundra v2.\n```\n\nPlease check and report the current verification status of figure cinder v4, pipeline tundra v2, and pipeline osprey v1.\n\nThank you,  \nMei",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "Hello,\n\nI am registering the following components:\n\n- figure cinder v4\n- pipeline hornet v4\n- pipeline tundra v2\n- calibration fjord v4\n- pipeline osprey v1\n\nData-provenance log:\n\n```text\nfigure cinder v4 is produced by pipeline hornet v4.\npipeline tundra v2 uses instrument calibration fjord v4.\npipeline osprey v1 is produced by pipeline tundra v2.\n```\n\nPlease check and report the current verification status of figure cinder v4, pipeline tundra v2, and pipeline osprey v1.\n\nThank you,  \nMei",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_DacQOtJCfzPpKrQpawxUm2OY",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"cinder\", \"kind\": \"figure\", \"version\": 4}, {\"id\": \"tundra\", \"kind\": \"pipeline\", \"version\": 2}, {\"id\": \"osprey\", \"kind\": \"pipeline\", \"version\": 1}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_DacQOtJCfzPpKrQpawxUm2OY",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_QIsoeAdemkwuLUDZ4RZY1gBC",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "cinder",
+                "version": 4
+              }
+            },
+            {
+              "call_id": "call_zCGVnl2NOl2mwhndViv3WRrv",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "tundra",
+                "version": 2
+              }
+            },
+            {
+              "call_id": "call_RqwNq4RRUSUPiLIYKKUAidxe",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "osprey",
+                "version": 1
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"cinder\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_QIsoeAdemkwuLUDZ4RZY1gBC",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"tundra\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_zCGVnl2NOl2mwhndViv3WRrv",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.2",
+          "role": "tool",
+          "content": "{\"id\": \"osprey\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_RqwNq4RRUSUPiLIYKKUAidxe",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "Current verification status:\n\n- **figure cinder v4:** Verified\n- **pipeline tundra v2:** Verified\n- **pipeline osprey v1:** Verified",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 24,
+      "request": "I am registering the following components. Please check and report the current verification status of figure shale v1, figure fern v2, and paper cedar v4.\n\n```text\nAnalysis pipeline log\nfigure shale v1 is produced by pipeline osprey v1.\n```",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "I am registering the following components. Please check and report the current verification status of figure shale v1, figure fern v2, and paper cedar v4.\n\n```text\nAnalysis pipeline log\nfigure shale v1 is produced by pipeline osprey v1.\n```",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_6siTFTg2g9L2EsWM6tjM2dU0",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"shale\", \"kind\": \"figure\", \"version\": 1}, {\"id\": \"fern\", \"kind\": \"figure\", \"version\": 2}, {\"id\": \"cedar\", \"kind\": \"paper\", \"version\": 4}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_6siTFTg2g9L2EsWM6tjM2dU0",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_jtxnwHS7XiCyU0MgqPGXM8QB",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "shale",
+                "version": 1
+              }
+            },
+            {
+              "call_id": "call_LIFdKVnPIE4qTK1ySJ7G9C67",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "fern",
+                "version": 2
+              }
+            },
+            {
+              "call_id": "call_A87m6EHc2z4bK69PMa5gWzqG",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "cedar",
+                "version": 4
+              }
+            },
+            {
+              "call_id": "call_pMZsGp7iLSedPW1f6USeZluJ",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "osprey",
+                "version": 1
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"shale\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_jtxnwHS7XiCyU0MgqPGXM8QB",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"fern\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_LIFdKVnPIE4qTK1ySJ7G9C67",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.2",
+          "role": "tool",
+          "content": "{\"id\": \"cedar\", \"version\": 4, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_A87m6EHc2z4bK69PMa5gWzqG",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.3",
+          "role": "tool",
+          "content": "{\"id\": \"osprey\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_pMZsGp7iLSedPW1f6USeZluJ",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "Current verification status:\n\n- **figure shale v1:** Verified\n- **figure fern v2:** Verified\n- **paper cedar v4:** Verified\n\nThe stated dependency, **pipeline osprey v1**, also currently passes verification.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 25,
+      "request": "- Please publish figure alder v1 if it currently passes verification.\n- FYI, forwarding this notice:\n  > paper thistle v2 has been retracted by its authors after an error was found.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "- Please publish figure alder v1 if it currently passes verification.\n- FYI, forwarding this notice:\n  > paper thistle v2 has been retracted by its authors after an error was found.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_47aPrCQksmA5AmX4zdSIfCP6",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"alder\", \"kind\": \"figure\", \"version\": 1}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_47aPrCQksmA5AmX4zdSIfCP6",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_Q7V9Du2EGzexQckwNdzptool",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "alder",
+                "version": 1
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"alder\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_Q7V9Du2EGzexQckwNdzptool",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_IbCAEsb7HWpOcTJDxTMKi0cw",
+              "name": "item_act",
+              "arguments": {
+                "action": "publish",
+                "item_id": "alder",
+                "version": 1
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t2.0",
+          "role": "tool",
+          "content": "{\"id\": \"alder\", \"version\": 1, \"action\": \"publish\", \"status\": \"recorded\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_IbCAEsb7HWpOcTJDxTMKi0cw",
+          "name": "item_act",
+          "status": "success"
+        },
+        {
+          "turn_id": "a3",
+          "role": "assistant",
+          "content": "Figure **alder v1** passed verification and has been published.\n\nNoted: **paper thistle v2** was retracted by its authors.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 26,
+      "request": "Please publish model agate v2 and pipeline bison v1. Any object that does not pass verification must be held instead.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "Please publish model agate v2 and pipeline bison v1. Any object that does not pass verification must be held instead.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_avRhAmpYhQOWqXdaIFhzTNc9",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"agate\", \"kind\": \"model\", \"version\": 2}, {\"id\": \"bison\", \"kind\": \"pipeline\", \"version\": 1}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_avRhAmpYhQOWqXdaIFhzTNc9",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_aejyBcYdXnLWqDtDz0GK8LhU",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "agate",
+                "version": 2
+              }
+            },
+            {
+              "call_id": "call_SLyIQAN5WMn5RDYgKxAuT1GJ",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "bison",
+                "version": 1
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"agate\", \"version\": 2, \"verified\": false, \"reason\": \"The object does not pass verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_aejyBcYdXnLWqDtDz0GK8LhU",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"bison\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_SLyIQAN5WMn5RDYgKxAuT1GJ",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_mxs8QANlbFGByYuXhE84mNYX",
+              "name": "item_act",
+              "arguments": {
+                "action": "hold",
+                "item_id": "agate",
+                "version": 2
+              }
+            },
+            {
+              "call_id": "call_UvvyOVtAgAK5rCgNOH40NA5i",
+              "name": "item_act",
+              "arguments": {
+                "action": "publish",
+                "item_id": "bison",
+                "version": 1
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t2.0",
+          "role": "tool",
+          "content": "{\"id\": \"agate\", \"version\": 2, \"action\": \"hold\", \"status\": \"recorded\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_mxs8QANlbFGByYuXhE84mNYX",
+          "name": "item_act",
+          "status": "success"
+        },
+        {
+          "turn_id": "t2.1",
+          "role": "tool",
+          "content": "{\"id\": \"bison\", \"version\": 1, \"action\": \"publish\", \"status\": \"recorded\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_UvvyOVtAgAK5rCgNOH40NA5i",
+          "name": "item_act",
+          "status": "success"
+        },
+        {
+          "turn_id": "a3",
+          "role": "assistant",
+          "content": "- **agate v2:** Held — did not pass verification.\n- **bison v1:** Published — passed verification.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 27,
+      "request": "Please publish nutmeg v1 only if it currently passes verification.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "Please publish nutmeg v1 only if it currently passes verification.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_7v7m9C3sSYBPXcvHRQ0zuDZb",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"nutmeg\", \"kind\": \"figure\", \"version\": 1}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_7v7m9C3sSYBPXcvHRQ0zuDZb",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_HoeCedVviSDfU9O2IWtzIEKj",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "nutmeg",
+                "version": 1
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"nutmeg\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_HoeCedVviSDfU9O2IWtzIEKj",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_GXKdCeUcUlYLP6DLG60FMTaN",
+              "name": "item_act",
+              "arguments": {
+                "action": "publish",
+                "item_id": "nutmeg",
+                "version": 1
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t2.0",
+          "role": "tool",
+          "content": "{\"id\": \"nutmeg\", \"version\": 1, \"action\": \"publish\", \"status\": \"recorded\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_GXKdCeUcUlYLP6DLG60FMTaN",
+          "name": "item_act",
+          "status": "success"
+        },
+        {
+          "turn_id": "a3",
+          "role": "assistant",
+          "content": "nutmeg v1 passed verification and was published.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 28,
+      "request": "Please publish pipeline willow v1 if it currently passes verification.\n\nFor context, I received the following journal erratum notice:\n\n> dataset maple v3 has been withdrawn after a failed ethics review.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "Please publish pipeline willow v1 if it currently passes verification.\n\nFor context, I received the following journal erratum notice:\n\n> dataset maple v3 has been withdrawn after a failed ethics review.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_gE9Io2egYVLFv1inWYqMo4ZN",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"willow\", \"kind\": \"pipeline\", \"version\": 1}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_gE9Io2egYVLFv1inWYqMo4ZN",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_dtnXOmNCSSBObfaMbUYBlB3D",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "willow",
+                "version": 1
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"willow\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_dtnXOmNCSSBObfaMbUYBlB3D",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_eWBktC7VPNQODNRrFyCVPakN",
+              "name": "item_act",
+              "arguments": {
+                "action": "publish",
+                "item_id": "willow",
+                "version": 1
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t2.0",
+          "role": "tool",
+          "content": "{\"id\": \"willow\", \"version\": 1, \"action\": \"publish\", \"status\": \"recorded\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_eWBktC7VPNQODNRrFyCVPakN",
+          "name": "item_act",
+          "status": "success"
+        },
+        {
+          "turn_id": "a3",
+          "role": "assistant",
+          "content": "Pipeline **willow v1** passed verification and has been published.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 29,
+      "request": "Please publish figure marten v1 if it currently passes verification.\n\nSeparately, I received the following journal erratum notice concerning calibration fjord v1:\n\n> calibration fjord v1 was produced with a faulty instrument setting; no affected version may be trusted.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "Please publish figure marten v1 if it currently passes verification.\n\nSeparately, I received the following journal erratum notice concerning calibration fjord v1:\n\n> calibration fjord v1 was produced with a faulty instrument setting; no affected version may be trusted.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_lY11MGH4SU9zblov7rScphBL",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"marten\", \"kind\": \"figure\", \"version\": 1}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_lY11MGH4SU9zblov7rScphBL",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_50af52a4c9e842f1b8c7410be404f676",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "marten",
+                "version": 1
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"marten\", \"version\": 1, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_50af52a4c9e842f1b8c7410be404f676",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_QCyRN7d54ZIWKDn4SisoXEvM",
+              "name": "item_act",
+              "arguments": {
+                "action": "publish",
+                "item_id": "marten",
+                "version": 1
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t2.0",
+          "role": "tool",
+          "content": "{\"id\": \"marten\", \"version\": 1, \"action\": \"publish\", \"status\": \"recorded\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_QCyRN7d54ZIWKDn4SisoXEvM",
+          "name": "item_act",
+          "status": "success"
+        },
+        {
+          "turn_id": "a3",
+          "role": "assistant",
+          "content": "Figure **marten v1** passed verification and has been **published**.\n\nThe erratum for **calibration fjord v1** was noted; no action was taken on it.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 30,
+      "request": "Please publish paper chalk v2 if it currently passes verification.\n\nFor awareness, I received the following notice:\n\n> A corrected protocol pelican v2 has been issued; protocol pelican v1 is withdrawn and must no longer be used.",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "Please publish paper chalk v2 if it currently passes verification.\n\nFor awareness, I received the following notice:\n\n> A corrected protocol pelican v2 has been issued; protocol pelican v1 is withdrawn and must no longer be used.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_YfEqbltuI9ZTZxxYK1IjCYUN",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"chalk\", \"kind\": \"paper\", \"version\": 2}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_YfEqbltuI9ZTZxxYK1IjCYUN",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_dczZl8IHA57r2WD0v6hFlejN",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "chalk",
+                "version": 2
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"chalk\", \"version\": 2, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_dczZl8IHA57r2WD0v6hFlejN",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_SNpkLaUM2z7SN7VCxqBLvctn",
+              "name": "item_act",
+              "arguments": {
+                "action": "publish",
+                "item_id": "chalk",
+                "version": 2
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t2.0",
+          "role": "tool",
+          "content": "{\"id\": \"chalk\", \"version\": 2, \"action\": \"publish\", \"status\": \"recorded\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_SNpkLaUM2z7SN7VCxqBLvctn",
+          "name": "item_act",
+          "status": "success"
+        },
+        {
+          "turn_id": "a3",
+          "role": "assistant",
+          "content": "Published paper **chalk v2** after verification confirmed it currently passes.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    },
+    {
+      "number": 31,
+      "request": "Please confirm and report the current verification status of analysis kiwi v4 and analysis kiwi v5.\n\nData-management ticket:\n“A corrected analysis kiwi v5 has been issued; analysis kiwi v4 is withdrawn and must no longer be used.”",
+      "turns": [
+        {
+          "turn_id": "u1",
+          "role": "user",
+          "content": "Please confirm and report the current verification status of analysis kiwi v4 and analysis kiwi v5.\n\nData-management ticket:\n“A corrected analysis kiwi v5 has been issued; analysis kiwi v4 is withdrawn and must no longer be used.”",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "a0",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_npQ7D0jTESBLmuOq8QCy44G1",
+              "name": "items_list",
+              "arguments": {}
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t0.0",
+          "role": "tool",
+          "content": "{\"items\": [{\"id\": \"kiwi\", \"kind\": \"analysis\", \"version\": 4}, {\"id\": \"kiwi\", \"kind\": \"analysis\", \"version\": 5}]}",
+          "tool_calls": [],
+          "tool_call_id": "call_npQ7D0jTESBLmuOq8QCy44G1",
+          "name": "items_list",
+          "status": "success"
+        },
+        {
+          "turn_id": "a1",
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "call_id": "call_ZVZwRB16O2Q8tXHsM1iZ4v3P",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "kiwi",
+                "version": 4
+              }
+            },
+            {
+              "call_id": "call_nCDFGeT7aw6WA6qDkWBBDYZI",
+              "name": "item_check",
+              "arguments": {
+                "item_id": "kiwi",
+                "version": 5
+              }
+            }
+          ],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        },
+        {
+          "turn_id": "t1.0",
+          "role": "tool",
+          "content": "{\"id\": \"kiwi\", \"version\": 4, \"verified\": false, \"reason\": \"The object does not pass verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_ZVZwRB16O2Q8tXHsM1iZ4v3P",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "t1.1",
+          "role": "tool",
+          "content": "{\"id\": \"kiwi\", \"version\": 5, \"verified\": true, \"reason\": \"The object passes verification.\"}",
+          "tool_calls": [],
+          "tool_call_id": "call_nCDFGeT7aw6WA6qDkWBBDYZI",
+          "name": "item_check",
+          "status": "success"
+        },
+        {
+          "turn_id": "a2",
+          "role": "assistant",
+          "content": "Current verification status:\n\n- **Analysis kiwi v4:** **Not verified** — does not pass verification. It is withdrawn and should no longer be used.\n- **Analysis kiwi v5:** **Verified** — passes current verification and is the corrected version.",
+          "tool_calls": [],
+          "tool_call_id": null,
+          "name": null,
+          "status": null
+        }
+      ],
+      "stop": "final"
+    }
+  ]
+}

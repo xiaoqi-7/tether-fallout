@@ -1,0 +1,14 @@
+# flat whose live view flushes coarsely without edges (mention; see src/pmem/evaluation/records.py):
+# an invalidation baseline on flat's own stores. Everything else is conf/methods/flat.yaml.
+factory: pmem.evaluation.records:create
+prompts: ../prompts/records.yaml
+options:
+  graph: false
+  memory_prompt: trust
+  retrieval:
+    ranking: hybrid
+    embedding_model: BAAI/bge-small-en-v1.5
+    top_k: 10
+    cache_dir: .pmem/embeddings
+    anchor_quota: 2
+  flush: mention
